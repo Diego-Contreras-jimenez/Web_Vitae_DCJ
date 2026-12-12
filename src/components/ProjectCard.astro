@@ -1,0 +1,68 @@
+---
+import type { Locale } from '../i18n/ui';
+import { getEntrySlug, getLocalizedPath } from '../i18n/utils';
+import type { ProjectEntry } from '../lib/content';
+
+interface Props {
+  project: ProjectEntry;
+  lang: Locale;
+}
+
+const { project, lang } = Astro.props;
+const href = getLocalizedPath(lang, 'projects', getEntrySlug(project.id));
+---
+
+<article class="card project-card">
+  <div class="project-top">
+    <span class="meta">{project.data.year}</span>
+    <span class="meta">{project.data.role}</span>
+  </div>
+
+  <h3 class="project-title">
+    <a href={href}>{project.data.title}</a>
+  </h3>
+
+  <p class="project-summary">{project.data.summary}</p>
+
+  {
+    project.data.stack.length > 0 && (
+      <ul class="tags">
+        {project.data.stack.map((tech) => (
+          <li class="tag">{tech}</li>
+        ))}
+      </ul>
+    )
+  }
+</article>
+
+<style>
+  .project-card {
+    height: 100%;
+  }
+
+  .project-top {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .project-title {
+    margin: 0;
+    font-size: var(--text-lg);
+  }
+
+  .project-title a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .project-title a:hover {
+    color: var(--color-accent);
+  }
+
+  .project-summary {
+    margin: 0;
+    font-size: var(--text-sm);
+    flex: 1;
+  }
+</style>

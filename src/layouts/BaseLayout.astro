@@ -1,0 +1,72 @@
+---
+import '../styles/tokens.css';
+import '../styles/global.css';
+import '../styles/print.css';
+
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import SEO from '../components/SEO.astro';
+import type { Locale } from '../i18n/ui';
+import { getLocalizedPath, getOtherLocale, getUI, type RouteKey } from '../i18n/utils';
+
+interface Props {
+  lang: Locale;
+  title?: string;
+  description?: string;
+  activeRoute?: RouteKey;
+  currentPath?: string;
+  alternatePath?: string;
+  ogType?: 'website' | 'article';
+}
+
+const {
+  lang,
+  title,
+  description,
+  activeRoute,
+  currentPath = Astro.url.pathname,
+  alternatePath,
+  ogType = 'website',
+} = Astro.props;
+
+const t = getUI(lang);
+const resolvedAlternate =
+  alternatePath ?? (activeRoute ? getLocalizedPath(getOtherLocale(lang), activeRoute) : undefined);
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="generator" content={Astro.generator} />
+    <script is:inline>
+      (() => {
+        try {
+          const saved = localStorage.getItem('theme');
+          if (saved === 'dark' || saved === 'light') {
+            document.documentElement.dataset.theme = saved;
+          }
+        } catch {
+          // Ignorar si storage no está disponible
+        }
+      })();
+    </script>
+    <SEO
+      lang={lang}
+      title={title}
+      description={description}
+      currentPath={currentPath}
+      alternatePath={resolvedAlternate}
+      ogType={ogType}
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">{t.site.skipToContent}</a>
+    <Header lang={lang} activeRoute={activeRoute} alternatePath={resolvedAlternate} />
+    <main id="main-content" class="container">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

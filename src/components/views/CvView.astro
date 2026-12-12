@@ -1,0 +1,146 @@
+---
+import { cvData } from '../../data/cv';
+import { profile } from '../../data/profile';
+import type { Locale } from '../../i18n/ui';
+import { getLocalizedPath, getUI } from '../../i18n/utils';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import TimelineItem from '../TimelineItem.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = getUI(lang);
+const person = profile[lang];
+const cv = cvData[lang];
+---
+
+<BaseLayout
+  lang={lang}
+  title={t.cv.title}
+  description={t.cv.subtitle}
+  activeRoute="cv"
+  currentPath={getLocalizedPath(lang, 'cv')}
+>
+  <header class="cv-header">
+    <div>
+      <h1>{person.name}</h1>
+      <p class="lead">{person.headline}</p>
+      <p class="meta">{person.location} · {person.availability}</p>
+    </div>
+
+    <button type="button" class="btn no-print" onclick="window.print()">
+      {t.cv.printButton}
+    </button>
+  </header>
+
+  <p class="cv-note">{cv.summary}</p>
+
+  <section class="section">
+    <div class="section-header">
+      <h2>{t.cv.experience}</h2>
+    </div>
+    {cv.experience.map((entry) => <TimelineItem entry={entry} />)}
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <h2>{t.cv.education}</h2>
+    </div>
+    {cv.education.map((entry) => <TimelineItem entry={entry} />)}
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <h2>{t.cv.skills}</h2>
+    </div>
+    <div class="grid-2">
+      {
+        cv.skills.map((group) => (
+          <div class="card">
+            <h3 class="skill-heading">{group.category}</h3>
+            <ul class="tags">
+              {group.items.map((skill) => (
+                <li class="tag">{skill}</li>
+              ))}
+            </ul>
+          </div>
+        ))
+      }
+    </div>
+  </section>
+
+  <section class="section grid-2">
+    <div>
+      <div class="section-header">
+        <h2>{t.cv.languages}</h2>
+      </div>
+      <ul class="simple-list">
+        {
+          cv.languages.map((item) => (
+            <li>
+              <strong>{item.name}</strong> — <span class="muted">{item.level}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div>
+      <div class="section-header">
+        <h2>{t.cv.contact}</h2>
+      </div>
+      <ul class="simple-list">
+        <li>
+          <a href={`mailto:${person.email}`}>{person.email}</a>
+        </li>
+        {
+          person.socials.map((social) => (
+            <li>
+              <a href={social.href} rel="noopener noreferrer" target="_blank">
+                {social.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .cv-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-bottom: var(--space-5);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .cv-note {
+    margin-top: var(--space-5);
+    font-size: var(--text-sm);
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-surface-subtle);
+    border-left: 3px solid var(--color-accent);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  }
+
+  .skill-heading {
+    margin: 0;
+    font-size: var(--text-base);
+  }
+
+  .simple-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    font-size: var(--text-sm);
+  }
+</style>

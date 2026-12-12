@@ -1,0 +1,138 @@
+---
+import { profile } from '../../data/profile';
+import type { Locale } from '../../i18n/ui';
+import { formatDate, getEntrySlug, getLocalizedPath, getUI } from '../../i18n/utils';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getBlogPosts, getProjects } from '../../lib/content';
+import ProjectCard from '../ProjectCard.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = getUI(lang);
+const person = profile[lang];
+
+const allProjects = await getProjects(lang);
+const featuredProjects = allProjects.filter((p) => p.data.featured).slice(0, 2);
+const displayProjects = featuredProjects.length > 0 ? featuredProjects : allProjects.slice(0, 2);
+const latestPosts = (await getBlogPosts(lang)).slice(0, 3);
+---
+
+<BaseLayout lang={lang} activeRoute="home" currentPath={getLocalizedPath(lang, 'home')}>
+  <section class="hero">
+    <p class="eyebrow meta">{t.home.eyebrow}</p>
+    <h1>{person.name}</h1>
+    <p class="hero-headline">{person.headline}</p>
+    <p class="lead">{person.bio}</p>
+
+    <div class="actions">
+      <a class="btn btn-primary" href={getLocalizedPath(lang, 'cv')}>{t.home.ctaCv}</a>
+      <a class="btn" href={getLocalizedPath(lang, 'projects')}>{t.home.ctaProjects}</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <h2>{t.home.featuredProjects}</h2>
+      <a class="section-link" href={getLocalizedPath(lang, 'projects')}>
+        {t.home.viewAllProjects} →
+      </a>
+    </div>
+
+    <div class="grid-2">
+      {displayProjects.map((project) => <ProjectCard project={project} lang={lang} />)}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-header">
+      <h2>{t.home.latestPosts}</h2>
+      <a class="section-link" href={getLocalizedPath(lang, 'blog')}>
+        {t.home.viewAllPosts} →
+      </a>
+    </div>
+
+    <ul class="post-list">
+      {
+        latestPosts.map((post) => (
+          <li class="post-row">
+            <a class="post-link" href={getLocalizedPath(lang, 'blog', getEntrySlug(post.id))}>
+              <span class="post-title">{post.data.title}</span>
+              <time class="meta" datetime={post.data.pubDate.toISOString()}>
+                {formatDate(post.data.pubDate, lang)}
+              </time>
+            </a>
+            <p class="post-desc">{post.data.description}</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-bottom: var(--space-4);
+  }
+
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-accent);
+    margin-bottom: var(--space-2);
+  }
+
+  .hero-headline {
+    font-size: clamp(1.125rem, 2.2vw, 1.35rem);
+    font-weight: 500;
+    color: var(--color-text);
+    max-width: 56ch;
+    margin-bottom: var(--space-3);
+  }
+
+  .post-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .post-row {
+    padding-block: var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .post-row:first-child {
+    padding-top: 0;
+  }
+
+  .post-row:last-child {
+    border-bottom: 0;
+  }
+
+  .post-link {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: var(--space-2) var(--space-4);
+    text-decoration: none;
+    color: var(--color-text);
+  }
+
+  .post-title {
+    font-size: var(--text-lg);
+    font-weight: 600;
+  }
+
+  .post-link:hover .post-title {
+    color: var(--color-accent);
+  }
+
+  .post-desc {
+    margin: var(--space-2) 0 0;
+    font-size: var(--text-sm);
+    max-width: 65ch;
+  }
+</style>

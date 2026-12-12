@@ -1,0 +1,128 @@
+---
+import { render } from 'astro:content';
+import type { Locale } from '../../i18n/ui';
+import { getEntrySlug, getLocalizedPath, getUI } from '../../i18n/utils';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getAlternateProjectPath, type ProjectEntry } from '../../lib/content';
+
+interface Props {
+  lang: Locale;
+  project: ProjectEntry;
+}
+
+const { lang, project } = Astro.props;
+const t = getUI(lang);
+const { Content } = await render(project);
+const currentPath = getLocalizedPath(lang, 'projects', getEntrySlug(project.id));
+const alternatePath = await getAlternateProjectPath(project, lang);
+---
+
+<BaseLayout
+  lang={lang}
+  title={project.data.title}
+  description={project.data.summary}
+  activeRoute="projects"
+  currentPath={currentPath}
+  alternatePath={alternatePath}
+>
+  <article>
+    <p class="back-link">
+      <a href={getLocalizedPath(lang, 'projects')}>← {t.projects.backToList}</a>
+    </p>
+
+    <header class="project-header">
+      <h1>{project.data.title}</h1>
+      <p class="lead">{project.data.summary}</p>
+
+      <dl class="project-meta">
+        <div>
+          <dt class="meta">{t.projects.year}</dt>
+          <dd>{project.data.year}</dd>
+        </div>
+        <div>
+          <dt class="meta">{t.projects.role}</dt>
+          <dd>{project.data.role}</dd>
+        </div>
+      </dl>
+
+      {
+        project.data.stack.length > 0 && (
+          <ul class="tags">
+            {project.data.stack.map((tech) => (
+              <li class="tag">{tech}</li>
+            ))}
+          </ul>
+        )
+      }
+
+      {
+        (project.data.repoUrl || project.data.demoUrl) && (
+          <div class="actions">
+            {project.data.demoUrl && (
+              <a
+                class="btn btn-primary"
+                href={project.data.demoUrl}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                {t.projects.demo} ↗
+              </a>
+            )}
+            {project.data.repoUrl && (
+              <a
+                class="btn"
+                href={project.data.repoUrl}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                {t.projects.repo} ↗
+              </a>
+            )}
+          </div>
+        )
+      }
+    </header>
+
+    <div class="prose section">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .back-link {
+    margin-bottom: var(--space-5);
+    font-size: var(--text-sm);
+  }
+
+  .back-link a {
+    text-decoration: none;
+  }
+
+  .back-link a:hover {
+    text-decoration: underline;
+  }
+
+  .project-header {
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .project-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-6);
+    margin: var(--space-4) 0;
+  }
+
+  .project-meta dt {
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  .project-meta dd {
+    margin: var(--space-1) 0 0;
+    font-weight: 600;
+    color: var(--color-text);
+  }
+</style>

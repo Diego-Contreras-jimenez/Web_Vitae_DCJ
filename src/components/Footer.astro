@@ -1,0 +1,90 @@
+---
+import { profile } from '../data/profile';
+import type { Locale } from '../i18n/ui';
+import { getRssPath, getUI } from '../i18n/utils';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = getUI(lang);
+const person = profile[lang];
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div class="footer-meta">
+      <p class="footer-copy">© {year} {person.name}</p>
+      <p class="footer-note">{t.footer.builtWith}</p>
+    </div>
+
+    <ul class="footer-links">
+      {
+        person.socials.map((social) => (
+          <li>
+            <a href={social.href} rel="noopener noreferrer" target="_blank">
+              {social.label}
+            </a>
+          </li>
+        ))
+      }
+      <li>
+        <a href={getRssPath(lang)}>{t.footer.rss}</a>
+      </li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    border-top: 1px solid var(--color-border);
+    padding-block: var(--space-6);
+    background: var(--color-surface);
+  }
+
+  .footer-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-4);
+  }
+
+  .footer-meta p {
+    margin: 0;
+    font-size: var(--text-sm);
+  }
+
+  .footer-copy {
+    color: var(--color-text);
+    font-weight: 600;
+  }
+
+  .footer-note {
+    color: var(--color-text-subtle);
+    font-size: var(--text-xs);
+    margin-top: var(--space-1);
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: var(--text-sm);
+  }
+
+  .footer-links a {
+    color: var(--color-text-muted);
+    text-decoration: none;
+  }
+
+  .footer-links a:hover {
+    color: var(--color-accent);
+    text-decoration: underline;
+  }
+</style>

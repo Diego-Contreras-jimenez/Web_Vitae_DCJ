@@ -1,0 +1,32 @@
+---
+import { getLocalizedPath, getUI } from '../i18n/utils';
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const es = getUI('es');
+const en = getUI('en');
+---
+
+<BaseLayout
+  lang="es"
+  title={`404 · ${es.notFound.title}`}
+  description={es.notFound.description}
+  currentPath={getLocalizedPath('es', 'home')}
+  alternatePath={getLocalizedPath('en', 'home')}
+>
+  <section class="not-found">
+    <p class="meta">404</p>
+    <h1>{es.notFound.title} / {en.notFound.title}</h1>
+    <p class="lead">{es.notFound.description}</p>
+    <p class="muted">{en.notFound.description}</p>
+    <div class="actions">
+      <a class="btn btn-primary" href={getLocalizedPath('es', 'home')}>{es.notFound.backHome} (ES)</a>
+      <a class="btn" href={getLocalizedPath('en', 'home')}>{en.notFound.backHome} (EN)</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found {
+    padding-block: var(--space-8);
+  }
+</style>

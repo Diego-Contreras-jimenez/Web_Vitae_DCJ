@@ -1,0 +1,106 @@
+---
+import type { Locale } from '../../i18n/ui';
+import { formatDate, getEntrySlug, getLocalizedPath, getRssPath, getUI } from '../../i18n/utils';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getBlogPosts } from '../../lib/content';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = getUI(lang);
+const posts = await getBlogPosts(lang);
+---
+
+<BaseLayout
+  lang={lang}
+  title={t.blog.title}
+  description={t.blog.subtitle}
+  activeRoute="blog"
+  currentPath={getLocalizedPath(lang, 'blog')}
+>
+  <header class="page-header">
+    <div>
+      <h1>{t.blog.title}</h1>
+      <p class="lead">{t.blog.subtitle}</p>
+    </div>
+    <a class="btn" href={getRssPath(lang)}>{t.blog.rss}</a>
+  </header>
+
+  {
+    posts.length === 0 ? (
+      <p class="muted section">{t.blog.empty}</p>
+    ) : (
+      <ul class="blog-list section">
+        {posts.map((post) => (
+          <li class="blog-item">
+            <time class="meta" datetime={post.data.pubDate.toISOString()}>
+              {formatDate(post.data.pubDate, lang)}
+            </time>
+            <h2>
+              <a href={getLocalizedPath(lang, 'blog', getEntrySlug(post.id))}>
+                {post.data.title}
+              </a>
+            </h2>
+            <p>{post.data.description}</p>
+            {post.data.tags.length > 0 && (
+              <ul class="tags">
+                {post.data.tags.map((tag) => (
+                  <li class="tag">#{tag}</li>
+                ))}
+              </ul>
+            )}
+          </li>
+        ))}
+      </ul>
+    )
+  }
+</BaseLayout>
+
+<style>
+  .page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--space-4);
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .blog-list {
+    list-style: none;
+    margin: var(--space-6) 0 0;
+    padding: 0;
+  }
+
+  .blog-item {
+    padding-bottom: var(--space-6);
+    margin-bottom: var(--space-6);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .blog-item:last-child {
+    border-bottom: 0;
+    margin-bottom: 0;
+  }
+
+  .blog-item h2 {
+    margin: var(--space-2) 0;
+    font-size: var(--text-xl);
+  }
+
+  .blog-item h2 a {
+    color: var(--color-text);
+    text-decoration: none;
+  }
+
+  .blog-item h2 a:hover {
+    color: var(--color-accent);
+  }
+
+  .blog-item p {
+    max-width: 65ch;
+  }
+</style>
