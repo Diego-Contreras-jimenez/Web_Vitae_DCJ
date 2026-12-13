@@ -1,45 +1,112 @@
 import type { Locale } from '../i18n/ui';
+import rawProfile from './profile.json';
 
-export interface SocialLink {
-  label: string;
-  href: string;
+export interface ProfileLinks {
+  linkedin: string;
+  orcid: string;
+  scopus: string;
+  github: string;
+  googleScholar?: string;
+  researchGate?: string;
 }
 
-export interface ProfileContent {
-  name: string;
+export interface LocalizedProfile {
   headline: string;
   bio: string;
   location: string;
+  affiliation: string;
   availability: string;
-  email: string;
-  socials: SocialLink[];
+  researchIntro: string;
+  researchLines: string[];
 }
 
-export const profile: Record<Locale, ProfileContent> = {
-  es: {
-    name: 'Diego Contreras Jiménez',
-    headline: 'Ingeniero de software y arquitecto web orientado a sistemas limpios y mantenibles.',
-    bio: 'Bienvenido a mi espacio personal. Aquí recopilo mi trayectoria profesional, una selección de proyectos técnicos y artículos sobre desarrollo web, buenas prácticas y herramientas ligeras.',
-    location: 'España',
-    availability: 'Abierto a colaboraciones y proyectos interesantes',
-    email: 'contacto@ejemplo.com',
-    socials: [
-      { label: 'GitHub', href: 'https://github.com/diego-contreras-jimenez' },
-      { label: 'GitLab', href: 'https://gitlab.com' },
-      { label: 'LinkedIn', href: 'https://www.linkedin.com' },
-    ],
-  },
-  en: {
-    name: 'Diego Contreras Jiménez',
-    headline: 'Software engineer and web architect focused on clean, maintainable systems.',
-    bio: 'Welcome to my personal site. Here you will find my résumé, a curated selection of technical projects, and short essays on web architecture, engineering practices, and lightweight tooling.',
-    location: 'Spain',
-    availability: 'Open to collaborations and interesting engineering challenges',
-    email: 'contacto@ejemplo.com',
-    socials: [
-      { label: 'GitHub', href: 'https://github.com/diego-contreras-jimenez' },
-      { label: 'GitLab', href: 'https://gitlab.com' },
-      { label: 'LinkedIn', href: 'https://www.linkedin.com' },
-    ],
-  },
-};
+export interface ProfileData {
+  name: string;
+  photoPath: string;
+  email: string;
+  cvPdfEs: string;
+  cvPdfEn: string;
+  web3formsAccessKey: string;
+  links: ProfileLinks;
+  es: LocalizedProfile;
+  en: LocalizedProfile;
+}
+
+export interface SocialLinkItem {
+  id: 'linkedin' | 'orcid' | 'scopus' | 'github' | 'googleScholar' | 'researchGate';
+  label: string;
+  href: string;
+  isPlaceholder?: boolean;
+}
+
+export const siteProfile: ProfileData = rawProfile;
+
+export function getProfile(locale: Locale) {
+  const localized = siteProfile[locale];
+  return {
+    name: siteProfile.name,
+    photoPath: siteProfile.photoPath,
+    email: siteProfile.email,
+    cvPdfPath: locale === 'es' ? siteProfile.cvPdfEs : siteProfile.cvPdfEn,
+    web3formsAccessKey: siteProfile.web3formsAccessKey,
+    links: siteProfile.links,
+    ...localized,
+  };
+}
+
+export function isPlaceholderUrl(url?: string): boolean {
+  if (!url) return true;
+  return url.includes('REPLACE_WITH_') || url.includes('PENDIENTE');
+}
+
+export function getPrimarySocialLinks(): SocialLinkItem[] {
+  const links: SocialLinkItem[] = [];
+  if (siteProfile.links.linkedin) {
+    links.push({ id: 'linkedin', label: 'LinkedIn', href: siteProfile.links.linkedin });
+  }
+  if (siteProfile.links.orcid) {
+    links.push({ id: 'orcid', label: 'ORCID', href: siteProfile.links.orcid });
+  }
+  if (siteProfile.links.scopus) {
+    links.push({
+      id: 'scopus',
+      label: 'Scopus',
+      href: siteProfile.links.scopus,
+      isPlaceholder: isPlaceholderUrl(siteProfile.links.scopus),
+    });
+  }
+  if (siteProfile.links.github) {
+    links.push({ id: 'github', label: 'GitHub', href: siteProfile.links.github });
+  }
+  return links;
+}
+
+export function getResearchProfileLinks(): SocialLinkItem[] {
+  const links: SocialLinkItem[] = [];
+  if (siteProfile.links.orcid) {
+    links.push({ id: 'orcid', label: 'ORCID', href: siteProfile.links.orcid });
+  }
+  if (siteProfile.links.scopus) {
+    links.push({
+      id: 'scopus',
+      label: 'Scopus',
+      href: siteProfile.links.scopus,
+      isPlaceholder: isPlaceholderUrl(siteProfile.links.scopus),
+    });
+  }
+  if (siteProfile.links.googleScholar) {
+    links.push({
+      id: 'googleScholar',
+      label: 'Google Scholar',
+      href: siteProfile.links.googleScholar,
+    });
+  }
+  if (siteProfile.links.researchGate) {
+    links.push({
+      id: 'researchGate',
+      label: 'ResearchGate',
+      href: siteProfile.links.researchGate,
+    });
+  }
+  return links;
+}

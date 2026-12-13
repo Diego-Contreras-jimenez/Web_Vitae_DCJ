@@ -1,8 +1,8 @@
 ---
-import type { TimelineEntry } from '../data/cv';
+import type { ExperienceEntry } from '../data/cv';
 
 interface Props {
-  entry: TimelineEntry;
+  entry: ExperienceEntry;
 }
 
 const { entry } = Astro.props;
@@ -69,11 +69,13 @@ const { entry } = Astro.props;
 
   .timeline-period {
     white-space: nowrap;
+    font-weight: 600;
   }
 
   .timeline-summary {
     margin-bottom: var(--space-2);
     font-size: var(--text-sm);
+    max-width: 82ch;
   }
 
   .timeline-highlights {
@@ -81,6 +83,7 @@ const { entry } = Astro.props;
     padding-left: var(--space-5);
     font-size: var(--text-sm);
     color: var(--color-text-muted);
+    max-width: 82ch;
   }
 
   .timeline-highlights li + li {

@@ -26,7 +26,7 @@ const alternatePath = await getAlternateBlogPath(post, lang);
   alternatePath={alternatePath}
   ogType="article"
 >
-  <article>
+  <article class="article-shell">
     <p class="back-link">
       <a href={getLocalizedPath(lang, 'blog')}>← {t.blog.backToList}</a>
     </p>
@@ -71,6 +71,11 @@ const alternatePath = await getAlternateBlogPath(post, lang);
 </BaseLayout>
 
 <style>
+  .article-shell {
+    max-width: var(--prose-max);
+    margin-inline: auto;
+  }
+
   .back-link {
     margin-bottom: var(--space-5);
     font-size: var(--text-sm);
@@ -78,6 +83,7 @@ const alternatePath = await getAlternateBlogPath(post, lang);
 
   .back-link a {
     text-decoration: none;
+    font-weight: 500;
   }
 
   .back-link a:hover {

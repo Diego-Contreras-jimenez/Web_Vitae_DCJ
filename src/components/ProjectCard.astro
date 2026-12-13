@@ -1,7 +1,8 @@
 ---
 import type { Locale } from '../i18n/ui';
-import { getEntrySlug, getLocalizedPath } from '../i18n/utils';
+import { getEntrySlug, getLocalizedPath, getUI } from '../i18n/utils';
 import type { ProjectEntry } from '../lib/content';
+import Icon from './Icon.astro';
 
 interface Props {
   project: ProjectEntry;
@@ -9,13 +10,24 @@ interface Props {
 }
 
 const { project, lang } = Astro.props;
+const t = getUI(lang);
 const href = getLocalizedPath(lang, 'projects', getEntrySlug(project.id));
+const statusLabel = t.projects.statuses[project.data.status];
+const statusBadgeClass =
+  project.data.status === 'in-development'
+    ? 'badge badge-amber'
+    : project.data.status === 'active'
+      ? 'badge badge-teal'
+      : 'badge';
 ---
 
 <article class="card project-card">
   <div class="project-top">
+    <div class="project-badges">
+      <span class={statusBadgeClass}>{statusLabel}</span>
+      {project.data.currentVersion && <span class="badge">{project.data.currentVersion}</span>}
+    </div>
     <span class="meta">{project.data.year}</span>
-    <span class="meta">{project.data.role}</span>
   </div>
 
   <h3 class="project-title">
@@ -33,6 +45,40 @@ const href = getLocalizedPath(lang, 'projects', getEntrySlug(project.id));
       </ul>
     )
   }
+
+  <div class="project-links">
+    <a class="project-more" href={href}>
+      {lang === 'es' ? 'Ver ficha y versiones' : 'Details & releases'} →
+    </a>
+    <div class="project-external">
+      {
+        project.data.repoUrl && (
+          <a
+            class="icon-link"
+            href={project.data.repoUrl}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <Icon name="github" size={15} />
+            <span>GitHub</span>
+          </a>
+        )
+      }
+      {
+        project.data.releasesUrl && (
+          <a
+            class="icon-link"
+            href={project.data.releasesUrl}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            <Icon name="download" size={15} />
+            <span>Releases</span>
+          </a>
+        )
+      }
+    </div>
+  </div>
 </article>
 
 <style>
@@ -42,8 +88,16 @@ const href = getLocalizedPath(lang, 'projects', getEntrySlug(project.id));
 
   .project-top {
     display: flex;
+    align-items: center;
     justify-content: space-between;
     gap: var(--space-3);
+    flex-wrap: wrap;
+  }
+
+  .project-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
   }
 
   .project-title {
@@ -64,5 +118,45 @@ const href = getLocalizedPath(lang, 'projects', getEntrySlug(project.id));
     margin: 0;
     font-size: var(--text-sm);
     flex: 1;
+  }
+
+  .project-links {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-top: var(--space-2);
+    padding-top: var(--space-3);
+    border-top: 1px solid var(--color-border);
+    font-size: var(--text-xs);
+  }
+
+  .project-more {
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .project-more:hover {
+    text-decoration: underline;
+  }
+
+  .project-external {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+  }
+
+  .icon-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    color: var(--color-text-muted);
+    text-decoration: none;
+    font-weight: 500;
+  }
+
+  .icon-link:hover {
+    color: var(--color-accent);
   }
 </style>

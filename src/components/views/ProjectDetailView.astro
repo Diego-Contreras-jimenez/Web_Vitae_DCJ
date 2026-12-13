@@ -4,6 +4,7 @@ import type { Locale } from '../../i18n/ui';
 import { getEntrySlug, getLocalizedPath, getUI } from '../../i18n/utils';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getAlternateProjectPath, type ProjectEntry } from '../../lib/content';
+import Icon from '../Icon.astro';
 
 interface Props {
   lang: Locale;
@@ -15,6 +16,14 @@ const t = getUI(lang);
 const { Content } = await render(project);
 const currentPath = getLocalizedPath(lang, 'projects', getEntrySlug(project.id));
 const alternatePath = await getAlternateProjectPath(project, lang);
+
+const statusLabel = t.projects.statuses[project.data.status];
+const statusBadgeClass =
+  project.data.status === 'in-development'
+    ? 'badge badge-amber'
+    : project.data.status === 'active'
+      ? 'badge badge-teal'
+      : 'badge';
 ---
 
 <BaseLayout
@@ -31,6 +40,11 @@ const alternatePath = await getAlternateProjectPath(project, lang);
     </p>
 
     <header class="project-header">
+      <div class="project-badges">
+        <span class={statusBadgeClass}>{statusLabel}</span>
+        {project.data.currentVersion && <span class="badge">{project.data.currentVersion}</span>}
+      </div>
+
       <h1>{project.data.title}</h1>
       <p class="lead">{project.data.summary}</p>
 
@@ -43,6 +57,18 @@ const alternatePath = await getAlternateProjectPath(project, lang);
           <dt class="meta">{t.projects.role}</dt>
           <dd>{project.data.role}</dd>
         </div>
+        <div>
+          <dt class="meta">{t.projects.status}</dt>
+          <dd>{statusLabel}</dd>
+        </div>
+        {
+          project.data.currentVersion && (
+            <div>
+              <dt class="meta">{t.projects.version}</dt>
+              <dd>{project.data.currentVersion}</dd>
+            </div>
+          )
+        }
       </dl>
 
       {
@@ -56,26 +82,39 @@ const alternatePath = await getAlternateProjectPath(project, lang);
       }
 
       {
-        (project.data.repoUrl || project.data.demoUrl) && (
+        (project.data.repoUrl || project.data.releasesUrl || project.data.demoUrl) && (
           <div class="actions">
-            {project.data.demoUrl && (
-              <a
-                class="btn btn-primary"
-                href={project.data.demoUrl}
-                rel="noopener noreferrer"
-                target="_blank"
-              >
-                {t.projects.demo} ↗
-              </a>
-            )}
             {project.data.repoUrl && (
               <a
-                class="btn"
+                class="btn btn-primary"
                 href={project.data.repoUrl}
                 rel="noopener noreferrer"
                 target="_blank"
               >
-                {t.projects.repo} ↗
+                <Icon name="github" size={16} />
+                <span>{t.projects.repo}</span>
+              </a>
+            )}
+            {project.data.releasesUrl && (
+              <a
+                class="btn"
+                href={project.data.releasesUrl}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <Icon name="download" size={16} />
+                <span>{t.projects.releases}</span>
+              </a>
+            )}
+            {project.data.demoUrl && (
+              <a
+                class="btn"
+                href={project.data.demoUrl}
+                rel="noopener noreferrer"
+                target="_blank"
+              >
+                <Icon name="external" size={16} />
+                <span>{t.projects.demo}</span>
               </a>
             )}
           </div>
@@ -83,8 +122,42 @@ const alternatePath = await getAlternateProjectPath(project, lang);
       }
     </header>
 
-    <div class="prose section">
-      <Content />
+    <div class="project-body section">
+      <div class="prose">
+        <Content />
+      </div>
+
+      <section class="releases-box card-static">
+        <h2>{t.projects.releasesHeading}</h2>
+        {
+          project.data.releases && project.data.releases.length > 0 ? (
+            <ul class="releases-list">
+              {project.data.releases.map((rel) => (
+                <li class="release-item">
+                  <div class="release-head">
+                    <span class="badge badge-accent">{rel.version}</span>
+                    <span class="meta">{rel.date}</span>
+                  </div>
+                  <p class="release-notes">{rel.notes}</p>
+                  {rel.downloadUrl && (
+                    <a
+                      class="btn btn-sm"
+                      href={rel.downloadUrl}
+                      rel="noopener noreferrer"
+                      target="_blank"
+                    >
+                      <Icon name="download" size={14} />
+                      <span>{t.projects.downloadRelease}</span>
+                    </a>
+                  )}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p class="muted release-empty">{t.projects.noReleasesYet}</p>
+          )
+        }
+      </section>
     </div>
   </article>
 </BaseLayout>
@@ -97,6 +170,7 @@ const alternatePath = await getAlternateProjectPath(project, lang);
 
   .back-link a {
     text-decoration: none;
+    font-weight: 500;
   }
 
   .back-link a:hover {
@@ -108,11 +182,18 @@ const alternatePath = await getAlternateProjectPath(project, lang);
     border-bottom: 1px solid var(--color-border);
   }
 
+  .project-badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-bottom: var(--space-3);
+  }
+
   .project-meta {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--space-6);
-    margin: var(--space-4) 0;
+    gap: var(--space-4) var(--space-7);
+    margin: var(--space-5) 0;
   }
 
   .project-meta dt {
@@ -124,5 +205,60 @@ const alternatePath = await getAlternateProjectPath(project, lang);
     margin: var(--space-1) 0 0;
     font-weight: 600;
     color: var(--color-text);
+  }
+
+  .project-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.35fr) minmax(260px, 0.85fr);
+    gap: var(--space-7);
+    align-items: start;
+  }
+
+  .releases-box h2 {
+    font-size: var(--text-lg);
+    margin-bottom: var(--space-4);
+  }
+
+  .releases-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  .release-item {
+    padding-bottom: var(--space-4);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .release-item:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .release-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-bottom: var(--space-2);
+  }
+
+  .release-notes {
+    font-size: var(--text-sm);
+    margin-bottom: var(--space-3);
+  }
+
+  .release-empty {
+    font-size: var(--text-sm);
+    margin: 0;
+  }
+
+  @media (max-width: 900px) {
+    .project-body {
+      grid-template-columns: 1fr;
+    }
   }
 </style>

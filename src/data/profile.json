@@ -1,0 +1,46 @@
+{
+  "name": "Diego Contreras Jiménez",
+  "photoPath": "/images/profile.jpg",
+  "email": "contrerasjimenezdiego@gmail.com",
+  "cvPdfEs": "/cv-es.pdf",
+  "cvPdfEn": "/cv-en.pdf",
+  "web3formsAccessKey": "1bea484c-ecc5-4b55-8608-8fb9cff57b4c",
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/diego-contreras-jim%C3%A9nez-34473a1b2/",
+    "orcid": "https://orcid.org/0009-0002-3229-291X",
+    "scopus": "https://www.scopus.com/authid/detail.uri?authorId=59478145400",
+    "github": "https://github.com/diego-contreras-jimenez",
+    "googleScholar": "",
+    "researchGate": ""
+  },
+  "es": {
+    "headline": "Ingeniero Industrial | Investigador Predoctoral en Energía, Oxicombustión y Captura de Carbono",
+    "bio": "Investigador predoctoral en el Instituto CMT–Clean Mobility & Thermofluids (Universitat Politècnica de València). Mi trabajo se centra en el diseño, modelado y validación experimental de motores de combustión interna y centrales de potencia de emisiones neutras mediante tecnologías de oxicombustión en ciclo semicerrado, captura de carbono e integración con combustibles sintéticos.",
+    "location": "Valencia, España",
+    "affiliation": "CMT–Clean Mobility & Thermofluids Institute, Universitat Politècnica de València (UPV)",
+    "availability": "Abierto a colaboraciones científicas, proyectos de I+D y divulgación energética",
+    "researchIntro": "Mi actividad investigadora en el Instituto CMT (UPV) se enfoca en el desarrollo teórico y experimental de sistemas térmicos y de propulsión libres de emisiones netas. Combino ensayos en banco motor y planta piloto con modelado termodinámico y simulación 1D para habilitar la captura eficiente de CO2 y la circularidad energética con e-fuels.",
+    "researchLines": [
+      "Oxicombustión en ciclo semicerrado",
+      "Captura y circularidad de carbono (CO₂ / O₂)",
+      "Integración de combustibles sintéticos (e-fuels)",
+      "Propulsión limpia y generación de potencia cero emisiones",
+      "Modelado termodinámico y simulación 1D"
+    ]
+  },
+  "en": {
+    "headline": "Industrial Engineer | Predoctoral Researcher in Energy, Oxy-Combustion & Carbon Capture",
+    "bio": "Predoctoral researcher at CMT–Clean Mobility & Thermofluids Institute (Universitat Politècnica de València). My work focuses on the design, modeling, and experimental validation of net-zero internal combustion engines and power plants through semi-closed cycle oxy-fuel combustion, carbon capture, and synthetic fuel integration.",
+    "location": "Valencia, Spain",
+    "affiliation": "CMT–Clean Mobility & Thermofluids Institute, Universitat Politècnica de València (UPV)",
+    "availability": "Open to research collaborations, R&D projects, and energy outreach",
+    "researchIntro": "My research at CMT Institute (UPV) centers on the theoretical and experimental development of net-zero thermal power and propulsion systems. I combine engine test-bench and pilot-plant experimentation with thermodynamic modeling and 1D simulation to enable efficient CO2 capture and circular integration with e-fuels.",
+    "researchLines": [
+      "Semi-closed cycle oxy-fuel combustion",
+      "Carbon capture & O₂/CO₂ circularity",
+      "Synthetic fuels (e-fuels) integration",
+      "Clean propulsion & zero-emission power generation",
+      "Thermodynamic modeling & 1D simulation"
+    ]
+  }
+}

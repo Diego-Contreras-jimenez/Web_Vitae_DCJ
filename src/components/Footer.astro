@@ -1,7 +1,7 @@
 ---
-import { profile } from '../data/profile';
+import { getPrimarySocialLinks, getProfile } from '../data/profile';
 import type { Locale } from '../i18n/ui';
-import { getRssPath, getUI } from '../i18n/utils';
+import { getLocalizedPath, getRssPath, getUI } from '../i18n/utils';
 
 interface Props {
   lang: Locale;
@@ -9,20 +9,21 @@ interface Props {
 
 const { lang } = Astro.props;
 const t = getUI(lang);
-const person = profile[lang];
+const person = getProfile(lang);
+const socials = getPrimarySocialLinks();
 const year = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
   <div class="container footer-inner">
     <div class="footer-meta">
-      <p class="footer-copy">© {year} {person.name}</p>
+      <p class="footer-copy">© {year} {person.name} · {person.location}</p>
       <p class="footer-note">{t.footer.builtWith}</p>
     </div>
 
     <ul class="footer-links">
       {
-        person.socials.map((social) => (
+        socials.map((social) => (
           <li>
             <a href={social.href} rel="noopener noreferrer" target="_blank">
               {social.label}
@@ -30,6 +31,9 @@ const year = new Date().getFullYear();
           </li>
         ))
       }
+      <li>
+        <a href={getLocalizedPath(lang, 'contact')}>{t.nav.contact}</a>
+      </li>
       <li>
         <a href={getRssPath(lang)}>{t.footer.rss}</a>
       </li>

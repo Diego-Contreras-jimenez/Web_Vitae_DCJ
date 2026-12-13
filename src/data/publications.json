@@ -1,0 +1,86 @@
+{
+  "publications": [
+    {
+      "id": "ecm-2027-load-intake-equivalence",
+      "type": "journal",
+      "title": "Experimental analysis of effects of load, intake pressure and equivalence ratio on a Semi-Closed Cycle Oxy-Fuel Combustion engine for carbon capture purposes",
+      "authors": "Diego Contreras; Vicente Bermúdez; Francisco J. Arnau; José R. Serrano",
+      "venue": "Energy Conversion and Management (Elsevier)",
+      "year": 2027,
+      "dateLocation": "",
+      "doi": "10.1016/j.enconman.2026.122333",
+      "abstract": "[Abstract pendiente de completar] Sustituye este texto desde Pages CMS o src/data/publications.json por el resumen oficial del artículo publicado en Energy Conversion and Management (2027), donde se evalúan experimentalmente los efectos de la carga, la presión de admisión y el dosado relativo en un motor de oxicombustión en ciclo semicerrado orientado a la captura de carbono."
+    },
+    {
+      "id": "ecm-2026-experimental-methodology-pilot-plant",
+      "type": "journal",
+      "title": "Experimental methodology for semi-closed cycle engines: Insights from an oxy-fuel combustion pilot plant for carbon capture",
+      "authors": "Diego Contreras; Juan A. López-Carrillo; Francisco J. Arnau; José R. Serrano; M. Magdalena Lorente-Ayza; Noelia López",
+      "venue": "Energy Conversion and Management (Elsevier)",
+      "year": 2026,
+      "dateLocation": "",
+      "doi": "10.1016/j.enconman.2026.121264",
+      "abstract": "[Abstract pendiente de completar] Sustituye este texto desde Pages CMS o src/data/publications.json por el resumen oficial del artículo sobre la metodología experimental desarrollada en la planta piloto de oxicombustión en ciclo semicerrado para captura de carbono."
+    },
+    {
+      "id": "applied-sciences-2026-off-design-o2",
+      "type": "journal",
+      "title": "Off-Design Operation of a Carbon Capture Enabler Oxy-Fuel Combustion Engine with O2 Self-Production",
+      "authors": "Diego Contreras; Luis Miguel García-Cuevas; Francisco José Arnau; José Ramón Serrano; Fabio Alberto Gutiérrez",
+      "venue": "Applied Sciences (MDPI)",
+      "year": 2026,
+      "dateLocation": "",
+      "doi": "10.3390/app16010077",
+      "abstract": "[Abstract pendiente de completar] Sustituye este texto desde Pages CMS o src/data/publications.json por el resumen oficial del artículo publicado en Applied Sciences (MDPI, 2026) sobre la operación fuera de diseño de un motor de oxicombustión con autoproducción de O2."
+    },
+    {
+      "id": "thiesel-2026-hydrogen-argon",
+      "type": "conference",
+      "title": "Turbocharging Feasibility and Performance Analysis in a Closed Loop Hydrogen-Argon Power Cycle",
+      "authors": "Jéremy Archier; Sajid Ahammed; Amin Andwari; Maciej Mikulski; Diego Contreras; José R. Serrano; Ben Smulter; Jari Hyvönen",
+      "venue": "THIESEL 2026 Conference",
+      "year": 2026,
+      "dateLocation": "Valencia, España · 8–10 sept 2026",
+      "dateLocationEn": "Valencia, Spain · Sep 8–10, 2026",
+      "doi": "10.4995/THIESEL2026.2026.22588",
+      "abstract": "[Abstract pendiente de completar] Sustituye este texto desde Pages CMS o src/data/publications.json por el resumen oficial de la ponencia presentada en THIESEL 2026 sobre la viabilidad de sobrealimentación y análisis de prestaciones en un ciclo de potencia cerrado de hidrógeno-argón."
+    },
+    {
+      "id": "asme-icef-2025-part-loads",
+      "type": "conference",
+      "title": "Analysis of Experimental Findings From a Multi-Cylinder Compression-Ignition Oxy-Fuel Combustion Engine Operating at Part-Loads",
+      "authors": "José R. Serrano; Francisco J. Arnau; Ali Abbad; Diego Contreras",
+      "venue": "ASME ICEF-RTS Conference",
+      "year": 2025,
+      "dateLocation": "Milwaukee, Wisconsin, EE. UU. · 19–21 oct 2025",
+      "dateLocationEn": "Milwaukee, Wisconsin, USA · Oct 19–21, 2025",
+      "doi": "10.1115/icef2025-158456",
+      "abstract": "[Abstract pendiente de completar] Sustituye este texto desde Pages CMS o src/data/publications.json por el resumen oficial del trabajo presentado en ASME ICEF-RTS 2025 sobre resultados experimentales en un motor policilíndrico de encendido por compresión operando en oxicombustión a cargas parciales."
+    },
+    {
+      "id": "cnit-2025-zaragoza",
+      "type": "conference",
+      "title": "Experimental approach to a zero emissions internal combustion engine through an Oxy-fuel combustion semi-closed cycle",
+      "authors": "Diego Contreras (Ponente)",
+      "authorsEn": "Diego Contreras (Speaker)",
+      "venue": "Congreso Nacional de Ingeniería Termodinámica (CNIT)",
+      "year": 2025,
+      "dateLocation": "Zaragoza, España · 4–6 jun 2025",
+      "dateLocationEn": "Zaragoza, Spain · Jun 4–6, 2025",
+      "doi": "",
+      "abstract": "[Abstract pendiente de completar] Sustituye este texto desde Pages CMS o src/data/publications.json por el resumen oficial de la ponencia presentada en el Congreso Nacional de Ingeniería Termodinámica (Zaragoza, 2025)."
+    },
+    {
+      "id": "asme-icef-2024-efuel-circularity",
+      "type": "conference",
+      "title": "About the Use of Oxyfuel Combustion Engines to Assess the Heat and Power Flexibility Needs of Decarbonised E-Fuel Synthesis Plants While Keeping the Circularity of O2 and CO2 in the Process",
+      "authors": "J. R. Serrano; F. J. Arnau; P. Piqueras; D. Contreras-Jimenez; J. Ariztegui; F. Oliva",
+      "venue": "ASME ICE Forward Conference",
+      "year": 2024,
+      "dateLocation": "San Antonio, Texas, EE. UU. · 20–23 oct 2024",
+      "dateLocationEn": "San Antonio, Texas, USA · Oct 20–23, 2024",
+      "doi": "10.1115/ICEF2024-140272",
+      "abstract": "[Abstract pendiente de completar] Sustituye este texto desde Pages CMS o src/data/publications.json por el resumen oficial del artículo presentado en ASME ICE Forward 2024 sobre el uso de motores de oxicombustión para aportar flexibilidad térmica y eléctrica en plantas de síntesis de e-fuels manteniendo la circularidad de O2 y CO2."
+    }
+  ]
+}

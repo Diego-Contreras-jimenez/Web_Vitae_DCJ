@@ -1,0 +1,350 @@
+{
+  "es": {
+    "summary": "Ingeniero Industrial e Investigador Predoctoral FPI en el Instituto CMT–Clean Mobility & Thermofluids (UPV). Especializado en sistemas térmicos de generación de potencia, oxicombustión en ciclo semicerrado, captura de carbono e integración de combustibles sintéticos en entornos internacionales y multidisciplinares.",
+    "experience": [
+      {
+        "role": "Investigador Predoctoral",
+        "organization": "CMT–Clean Mobility & Thermofluids Institute, Universitat Politècnica de València (UPV)",
+        "period": "Nov 2023 – Actualidad",
+        "location": "Valencia, España",
+        "summary": "Estudios de doctorado enfocados en el desarrollo de sistemas de propulsión y centrales de potencia de emisiones neutras basados en motores de combustión interna mediante tecnologías de oxicombustión y captura de carbono.",
+        "highlights": [
+          "Modelado, ensayo y validación experimental de una planta piloto de cogeneración cero emisiones.",
+          "Redacción de publicaciones científicas en revistas internacionales de alto impacto y participación en congresos.",
+          "Participación en proyectos regionales, nacionales y europeos en un entorno internacional y multidisciplinar."
+        ]
+      },
+      {
+        "role": "Investigador Visitante (Visiting Researcher)",
+        "organization": "Shanghai Jiao Tong University (SJTU)",
+        "period": "Mar 2026 – Jul 2026",
+        "location": "Shanghái, China",
+        "summary": "Estancia de investigación doctoral de 4 meses en la Shanghai Jiao Tong University (Top 30 mundial en el Ranking de Shanghái 2025), colaborando en investigación avanzada sobre sistemas de propulsión y energía de bajas emisiones.",
+        "highlights": []
+      },
+      {
+        "role": "Becario de Investigación en la Cátedra UPV-CSN",
+        "organization": "Instituto de Ingeniería Energética (IIE), UPV",
+        "period": "May 2022 – Jul 2022",
+        "location": "Valencia, España",
+        "summary": "Apoyo a docencia e investigación en la Cátedra UPV en colaboración con el Consejo de Seguridad Nuclear (CSN).",
+        "highlights": [
+          "Modelado termohidráulico de la instalación experimental PKL de un reactor PWR mediante el software TRACE."
+        ]
+      },
+      {
+        "role": "Experiencia internacional en hostelería",
+        "organization": "Pincho's Restaurant",
+        "period": "Jul 2019 – Sep 2019",
+        "location": "Birmingham, Reino Unido",
+        "summary": "Estancia de tres meses en el Reino Unido orientada a perfeccionar el dominio del inglés profesional y adquirir experiencia laboral internacional.",
+        "highlights": []
+      }
+    ],
+    "education": [
+      {
+        "degree": "Doctorado en Ingeniería (En curso)",
+        "institution": "CMT–Clean Mobility & Thermofluids Institute, Universitat Politècnica de València (UPV)",
+        "period": "2023 – Actualidad",
+        "location": "Valencia, España",
+        "summary": "Investigación doctoral centrada en tecnologías de oxicombustión en ciclo semicerrado y captura de carbono aplicadas a motores de combustión interna y centrales de cogeneración.",
+        "highlights": [],
+        "thesis": {
+          "type": "Tesis Doctoral (en curso)",
+          "title": "Desarrollo y validación experimental de centrales de potencia y sistemas de propulsión de emisiones neutras basados en motores de combustión interna con oxicombustión y captura de carbono",
+          "description": "Título provisional editable. Incluye desarrollo experimental en planta piloto, análisis de operación fuera de diseño e integración circular con producción de e-fuels.",
+          "url": ""
+        }
+      },
+      {
+        "degree": "Máster Universitario en Ingeniería Industrial",
+        "institution": "Escuela Técnica Superior de Ingeniería Industrial (ETSII), Universitat Politècnica de València (UPV)",
+        "period": "2021 – 2024",
+        "location": "Valencia, España",
+        "summary": "Formación avanzada en ingeniería industrial con especialización en tecnologías energéticas y sistemas térmicos.",
+        "highlights": [],
+        "thesis": {
+          "type": "Trabajo de Fin de Máster (TFM)",
+          "title": "Diseño de centrales de potencia de emisiones neutras y su integración en sistemas de producción de combustibles sintéticos",
+          "description": "Realizado en el Instituto CMT–Clean Mobility & Thermofluids (UPV) con máxima calificación.",
+          "url": ""
+        }
+      },
+      {
+        "degree": "Grado en Ingeniería de la Energía — Especialidad en Sistemas de Producción de Energía",
+        "institution": "Escuela Técnica Superior de Ingeniería (ETSI), Universidad de Sevilla",
+        "period": "2015 – 2021",
+        "location": "Sevilla, España",
+        "summary": "Primero de promoción en el curso 2020/2021 con 7 Matrículas de Honor.",
+        "highlights": [
+          "Primero de promoción en el curso académico 2020/2021 y 7 Matrículas de Honor.",
+          "Beca de Colaboración en el Departamento de Ingeniería Eléctrica: modelado de redes AC/DC con alta integración de vehículos eléctricos y energías renovables."
+        ],
+        "thesis": {
+          "type": "Trabajo de Fin de Grado (TFG)",
+          "title": "Modelado y análisis de redes eléctricas con alta integración de vehículos eléctricos y energías renovables (título exacto editable)",
+          "description": "Galardonado con el XVII Premio Cátedra Endesa al mejor proyecto fin de carrera en el ámbito de la Ingeniería Eléctrica.",
+          "url": ""
+        }
+      }
+    ],
+    "awards": [
+      {
+        "year": "2026",
+        "title": "Beca de Investigación Predoctoral",
+        "issuer": "Banco Santander"
+      },
+      {
+        "year": "2023 – 2027",
+        "title": "Beca Predoctoral FPI (PAID-01-24)",
+        "issuer": "Universitat Politècnica de València (UPV)"
+      },
+      {
+        "year": "2022",
+        "title": "XVII Premio Cátedra Endesa al Mejor Proyecto Fin de Grado en Ingeniería Eléctrica",
+        "issuer": "Endesa"
+      },
+      {
+        "year": "2020 – 2021",
+        "title": "Beca de Colaboración en Departamentos Universitarios",
+        "issuer": "Ministerio de Educación (Dpto. Ingeniería Eléctrica, Universidad de Sevilla)"
+      }
+    ],
+    "languages": [
+      {
+        "name": "Español",
+        "level": "Nativo"
+      },
+      {
+        "name": "Inglés",
+        "level": "C1 (2019)"
+      },
+      {
+        "name": "Chino",
+        "level": "HSK1 (2025) — en curso en el Instituto Confucio"
+      }
+    ],
+    "skills": [
+      {
+        "category": "Ingeniería Energética",
+        "items": [
+          "Turbinas de gas y vapor",
+          "Motores de combustión interna",
+          "Oxicombustión y captura de carbono",
+          "Energías renovables",
+          "Industria térmica y sector Oil & Gas",
+          "Producción eléctrica, transporte y distribución"
+        ]
+      },
+      {
+        "category": "Competencias Digitales y Modelado",
+        "items": [
+          "Python",
+          "MATLAB / Simulink",
+          "C",
+          "Simulación 1D",
+          "PowerWorld",
+          "PandaPower",
+          "BTwin",
+          "Codesys",
+          "LaTeX",
+          "Microsoft Office"
+        ]
+      }
+    ],
+    "courses": [
+      {
+        "title": "Seminario de Dinámica de Fluidos (tecnologías PIV, LDA y CTA)",
+        "institution": "Dantec Dynamics / Rosetta Technology Solutions",
+        "date": "Julio 2026",
+        "details": "8 horas"
+      },
+      {
+        "title": "Curso de Refino de Petróleo",
+        "institution": "Cátedra CEPSA, Universidad de Sevilla",
+        "date": "Mayo 2021",
+        "details": ""
+      },
+      {
+        "title": "Curso Básico de Prevención de Riesgos Laborales",
+        "institution": "Cátedra de PRL, Universidad de Sevilla",
+        "date": "Junio 2021",
+        "details": "60 horas"
+      }
+    ]
+  },
+  "en": {
+    "summary": "Industrial Engineer and FPI Predoctoral Researcher at CMT–Clean Mobility & Thermofluids Institute (UPV). Focused on net-zero thermal power systems, semi-closed cycle oxy-fuel combustion, carbon capture, and synthetic fuel integration in international, multidisciplinary research environments.",
+    "experience": [
+      {
+        "role": "Predoctoral Researcher",
+        "organization": "CMT–Clean Mobility & Thermofluids Institute, Universitat Politècnica de València (UPV)",
+        "period": "Nov 2023 – Present",
+        "location": "Valencia, Spain",
+        "summary": "Doctoral research focused on developing net-zero propulsion systems and power plants based on internal combustion engines via oxy-fuel combustion and carbon capture technologies.",
+        "highlights": [
+          "Modeling, testing, and experimental validation of a zero-emission cogeneration pilot plant.",
+          "Authoring peer-reviewed scientific articles in international journals and presenting at conferences.",
+          "Contributing to regional, national, and European R&D projects in an international, multidisciplinary setting."
+        ]
+      },
+      {
+        "role": "Visiting Researcher",
+        "organization": "Shanghai Jiao Tong University (SJTU)",
+        "period": "Mar 2026 – Jul 2026",
+        "location": "Shanghai, China",
+        "summary": "Four-month doctoral research stay at Shanghai Jiao Tong University (Top 30 worldwide in the 2025 Shanghai Ranking), collaborating on advanced low-emission propulsion and power systems.",
+        "highlights": []
+      },
+      {
+        "role": "Research Intern — UPV-CSN Chair",
+        "organization": "Institute for Energy Engineering (IIE), UPV",
+        "period": "May 2022 – Jul 2022",
+        "location": "Valencia, Spain",
+        "summary": "Teaching and research support within the UPV Chair in collaboration with the Spanish Nuclear Safety Council (CSN).",
+        "highlights": [
+          "Thermal-hydraulic modeling of the PKL PWR experimental facility using TRACE software."
+        ]
+      },
+      {
+        "role": "International Hospitality Experience",
+        "organization": "Pincho's Restaurant",
+        "period": "Jul 2019 – Sep 2019",
+        "location": "Birmingham, United Kingdom",
+        "summary": "Three-month stay in the United Kingdom focused on strengthening English fluency and gaining international work experience.",
+        "highlights": []
+      }
+    ],
+    "education": [
+      {
+        "degree": "PhD in Engineering (Ongoing)",
+        "institution": "CMT–Clean Mobility & Thermofluids Institute, Universitat Politècnica de València (UPV)",
+        "period": "2023 – Present",
+        "location": "Valencia, Spain",
+        "summary": "Doctoral studies centered on semi-closed cycle oxy-fuel combustion and carbon capture for internal combustion engines and cogeneration power plants.",
+        "highlights": [],
+        "thesis": {
+          "type": "Doctoral Dissertation (Ongoing)",
+          "title": "Development and experimental validation of net-zero power plants and propulsion systems based on internal combustion engines with oxy-fuel combustion and carbon capture",
+          "description": "Editable working title. Encompasses pilot-plant experimental methodology, off-design operation analysis, and circular e-fuel integration.",
+          "url": ""
+        }
+      },
+      {
+        "degree": "MSc in Industrial Engineering",
+        "institution": "School of Industrial Engineering (ETSII), Universitat Politècnica de València (UPV)",
+        "period": "2021 – 2024",
+        "location": "Valencia, Spain",
+        "summary": "Graduate engineering program with emphasis on energy systems and thermal power technologies.",
+        "highlights": [],
+        "thesis": {
+          "type": "Master's Thesis (TFM)",
+          "title": "Design of net-zero power plants and their integration into synthetic fuel production systems",
+          "description": "Conducted at CMT–Clean Mobility & Thermofluids Institute (UPV), awarded the highest grade.",
+          "url": ""
+        }
+      },
+      {
+        "degree": "BSc in Energy Engineering — Energy Production Systems Track",
+        "institution": "Higher Technical School of Engineering (ETSI), University of Seville",
+        "period": "2015 – 2021",
+        "location": "Seville, Spain",
+        "summary": "Graduated 1st in class (2020/2021) with 7 Honors distinctions (Matrículas de Honor).",
+        "highlights": [
+          "Ranked 1st in graduating class (2020/2021) with 7 Honors distinctions.",
+          "Research Collaboration Grant in the Electrical Engineering Department: modeling AC/DC grids with high integration of electric vehicles and renewable energy."
+        ],
+        "thesis": {
+          "type": "Bachelor's Thesis (TFG)",
+          "title": "Modeling and analysis of electrical grids with high integration of electric vehicles and renewables (editable exact title)",
+          "description": "Awarded the XVII Endesa Chair Prize for Best Undergraduate Thesis in Electrical Engineering.",
+          "url": ""
+        }
+      }
+    ],
+    "awards": [
+      {
+        "year": "2026",
+        "title": "Predoctoral Research Grant",
+        "issuer": "Banco Santander"
+      },
+      {
+        "year": "2023 – 2027",
+        "title": "FPI Predoctoral Fellowship (PAID-01-24)",
+        "issuer": "Universitat Politècnica de València (UPV)"
+      },
+      {
+        "year": "2022",
+        "title": "XVII Endesa Chair Award for Best Bachelor's Thesis in Electrical Engineering",
+        "issuer": "Endesa"
+      },
+      {
+        "year": "2020 – 2021",
+        "title": "University Department Research Collaboration Grant",
+        "issuer": "Spanish Ministry of Education (Electrical Engineering Dept., University of Seville)"
+      }
+    ],
+    "languages": [
+      {
+        "name": "Spanish",
+        "level": "Native"
+      },
+      {
+        "name": "English",
+        "level": "C1 (2019)"
+      },
+      {
+        "name": "Chinese",
+        "level": "HSK1 (2025) — ongoing at Confucius Institute"
+      }
+    ],
+    "skills": [
+      {
+        "category": "Energy Engineering",
+        "items": [
+          "Gas & steam turbines",
+          "Internal combustion engines",
+          "Oxy-fuel combustion & carbon capture",
+          "Renewable energy",
+          "Thermal industry & Oil & Gas",
+          "Power generation, transmission & distribution"
+        ]
+      },
+      {
+        "category": "Digital & Modeling Tools",
+        "items": [
+          "Python",
+          "MATLAB / Simulink",
+          "C",
+          "1D Simulation",
+          "PowerWorld",
+          "PandaPower",
+          "BTwin",
+          "Codesys",
+          "LaTeX",
+          "Microsoft Office"
+        ]
+      }
+    ],
+    "courses": [
+      {
+        "title": "Fluid Dynamics Seminar (PIV, LDA, and CTA technologies)",
+        "institution": "Dantec Dynamics / Rosetta Technology Solutions",
+        "date": "July 2026",
+        "details": "8 hours"
+      },
+      {
+        "title": "Petroleum Refining Course",
+        "institution": "CEPSA Chair, University of Seville",
+        "date": "May 2021",
+        "details": ""
+      },
+      {
+        "title": "Basic Occupational Risk Prevention Course",
+        "institution": "PRL Chair, University of Seville",
+        "date": "June 2021",
+        "details": "60 hours"
+      }
+    ]
+  }
+}

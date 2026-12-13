@@ -1,0 +1,257 @@
+---
+import { getProfile, getResearchProfileLinks } from '../../data/profile';
+import { getConferencePublications, getJournalPublications } from '../../data/publications';
+import type { Locale } from '../../i18n/ui';
+import { getLocalizedPath, getUI } from '../../i18n/utils';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Icon from '../Icon.astro';
+import PublicationCard from '../PublicationCard.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const t = getUI(lang);
+const person = getProfile(lang);
+const researchProfiles = getResearchProfileLinks();
+const journalPubs = getJournalPublications();
+const conferencePubs = getConferencePublications();
+const totalCount = journalPubs.length + conferencePubs.length;
+---
+
+<BaseLayout
+  lang={lang}
+  title={t.research.title}
+  description={t.research.subtitle}
+  activeRoute="research"
+  currentPath={getLocalizedPath(lang, 'research')}
+>
+  <header class="research-header">
+    <div class="research-intro">
+      <p class="eyebrow meta">{t.research.researchLinesHeading}</p>
+      <h1>{t.research.title}</h1>
+      <p class="lead">{person.researchIntro}</p>
+
+      <ul class="tags research-lines">
+        {person.researchLines.map((line) => <li class="tag">{line}</li>)}
+      </ul>
+    </div>
+
+    <aside class="profiles-panel card-static" aria-label={t.research.profilesHeading}>
+      <h2 class="profiles-title">{t.research.profilesHeading}</h2>
+      <div class="profiles-links">
+        {
+          researchProfiles.map((item) => (
+            <a
+              class="profile-link-btn"
+              href={item.href}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              <span class="profile-link-left">
+                <Icon name={item.id} size={18} />
+                <span>{item.label}</span>
+              </span>
+              <Icon name="external" size={14} />
+            </a>
+          ))
+        }
+      </div>
+    </aside>
+  </header>
+
+  <div class="filter-bar" role="group" aria-label={t.research.title} data-pub-filter-bar>
+    <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">
+      {t.research.filterAll} <span class="meta">({totalCount})</span>
+    </button>
+    <button type="button" class="filter-btn" data-filter="journal" aria-pressed="false">
+      {t.research.filterJournals} <span class="meta">({journalPubs.length})</span>
+    </button>
+    <button type="button" class="filter-btn" data-filter="conference" aria-pressed="false">
+      {t.research.filterConferences} <span class="meta">({conferencePubs.length})</span>
+    </button>
+  </div>
+
+  <section class="section pub-section" data-pub-section="journal">
+    <div class="section-header">
+      <h2>
+        {t.research.journalsHeading}
+        <span class="meta section-count">({journalPubs.length})</span>
+      </h2>
+    </div>
+    {
+      journalPubs.length === 0 ? (
+        <p class="muted">{t.research.empty}</p>
+      ) : (
+        <div class="pub-stack">
+          {journalPubs.map((pub) => (
+            <PublicationCard publication={pub} lang={lang} />
+          ))}
+        </div>
+      )
+    }
+  </section>
+
+  <section class="section pub-section" data-pub-section="conference">
+    <div class="section-header">
+      <h2>
+        {t.research.conferencesHeading}
+        <span class="meta section-count">({conferencePubs.length})</span>
+      </h2>
+    </div>
+    {
+      conferencePubs.length === 0 ? (
+        <p class="muted">{t.research.empty}</p>
+      ) : (
+        <div class="pub-stack">
+          {conferencePubs.map((pub) => (
+            <PublicationCard publication={pub} lang={lang} />
+          ))}
+        </div>
+      )
+    }
+  </section>
+</BaseLayout>
+
+<script is:inline>
+  (() => {
+    const bar = document.querySelector('[data-pub-filter-bar]');
+    if (!bar) return;
+
+    const buttons = Array.from(bar.querySelectorAll('[data-filter]'));
+    const sections = Array.from(document.querySelectorAll('[data-pub-section]'));
+
+    buttons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const selected = btn.getAttribute('data-filter');
+        buttons.forEach((b) => {
+          b.setAttribute('aria-pressed', String(b === btn));
+        });
+        sections.forEach((sec) => {
+          const type = sec.getAttribute('data-pub-section');
+          sec.hidden = selected !== 'all' && selected !== type;
+        });
+      });
+    });
+  })();
+</script>
+
+<style>
+  .research-header {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(240px, 320px);
+    gap: var(--space-6);
+    align-items: start;
+    padding-bottom: var(--space-6);
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .eyebrow {
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--color-accent);
+    font-weight: 600;
+    margin-bottom: var(--space-2);
+  }
+
+  .research-lines {
+    margin-top: var(--space-4);
+  }
+
+  .profiles-panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+
+  .profiles-title {
+    margin: 0;
+    font-size: var(--text-base);
+  }
+
+  .profiles-links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+  }
+
+  .profile-link-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: 0.55rem 0.85rem;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-text);
+    background: var(--color-surface-subtle);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    transition: border-color var(--transition-fast), background-color var(--transition-fast), color var(--transition-fast);
+  }
+
+  .profile-link-btn:hover {
+    border-color: var(--color-accent-border);
+    background: var(--color-accent-soft);
+    color: var(--color-accent);
+  }
+
+  .profile-link-left {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    margin-top: var(--space-6);
+  }
+
+  .filter-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.48rem 0.95rem;
+    font-family: inherit;
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-text-muted);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-full);
+    cursor: pointer;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast);
+  }
+
+  .filter-btn:hover {
+    border-color: var(--color-border-strong);
+    color: var(--color-text);
+  }
+
+  .filter-btn[aria-pressed='true'] {
+    background: var(--color-accent-soft);
+    border-color: var(--color-accent-border);
+    color: var(--color-accent);
+  }
+
+  .section-count {
+    margin-left: var(--space-2);
+    font-weight: 500;
+  }
+
+  .pub-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-4);
+  }
+
+  @media (max-width: 860px) {
+    .research-header {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

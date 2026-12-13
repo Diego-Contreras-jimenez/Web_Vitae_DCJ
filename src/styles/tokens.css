@@ -2,7 +2,7 @@
   color-scheme: light dark;
 
   /* Tipografía */
-  --font-sans: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
   --font-mono: ui-monospace, 'Cascadia Code', 'Source Code Pro', Menlo, Consolas, monospace;
 
   /* Escala tipográfica */
@@ -11,8 +11,8 @@
   --text-base: 1rem;
   --text-lg: 1.125rem;
   --text-xl: 1.375rem;
-  --text-2xl: 1.75rem;
-  --text-3xl: clamp(2rem, 4vw, 2.75rem);
+  --text-2xl: clamp(1.5rem, 2.2vw, 1.85rem);
+  --text-3xl: clamp(2rem, 3.8vw, 2.85rem);
 
   /* Espaciado y ancho */
   --space-1: 0.25rem;
@@ -21,77 +21,121 @@
   --space-4: 1rem;
   --space-5: 1.5rem;
   --space-6: 2rem;
-  --space-8: 3rem;
-  --space-10: 4rem;
+  --space-7: 2.5rem;
+  --space-8: 3.25rem;
+  --space-10: 4.5rem;
 
-  --container-max: 56rem;
-  --prose-max: 42rem;
+  /* Contenedor amplio de escritorio + ancho cómodo de lectura para artículos */
+  --container-max: 1180px;
+  --container-gutter: clamp(1.25rem, 4vw, 3rem);
+  --prose-max: 70ch;
+
   --radius-sm: 0.375rem;
   --radius-md: 0.625rem;
+  --radius-lg: 0.875rem;
   --radius-full: 9999px;
 
-  /* Colores — Tema claro (por defecto) */
-  --color-bg: #fafaf9;
+  /* Colores — Tema claro (académico / ingeniería industrial y energética) */
+  --color-bg: #f8f9fb;
   --color-surface: #ffffff;
-  --color-surface-subtle: #f4f4f2;
-  --color-border: #e4e4e0;
-  --color-border-strong: #c9c9c2;
+  --color-surface-subtle: #f1f4f8;
+  --color-border: #dce3ec;
+  --color-border-strong: #b7c4d3;
 
-  --color-text: #18181b;
-  --color-text-muted: #52525b;
-  --color-text-subtle: #71717a;
+  --color-text: #101828;
+  --color-text-muted: #425066;
+  --color-text-subtle: #5f6f85;
 
-  --color-accent: #1d4ed8;
-  --color-accent-hover: #1e40af;
-  --color-accent-soft: #eff6ff;
-  --color-accent-border: #bfdbfe;
+  /* Acento principal: azul acero académico (contraste > 8.5:1 sobre blanco) */
+  --color-accent: #0f4c81;
+  --color-accent-hover: #0a365c;
+  --color-accent-soft: #edf4fb;
+  --color-accent-border: #bdd6ee;
 
-  --shadow-sm: 0 1px 2px rgba(24, 24, 27, 0.05);
-  --shadow-md: 0 6px 18px rgba(24, 24, 27, 0.07);
+  /* Acento secundario: verde azulado energía limpia */
+  --color-teal: #0f766e;
+  --color-teal-soft: #ecfdf8;
+  --color-teal-border: #99ded4;
+
+  /* Estado / aviso */
+  --color-amber: #9a5404;
+  --color-amber-soft: #fef6e4;
+  --color-amber-border: #f3d28f;
+
+  --color-danger: #b42318;
+  --color-danger-soft: #fef3f2;
+  --color-danger-border: #fecdca;
+
+  --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
+  --shadow-md: 0 8px 24px rgba(16, 24, 40, 0.08);
   --transition-fast: 160ms ease;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme='light']) {
-    --color-bg: #111317;
-    --color-surface: #181b21;
-    --color-surface-subtle: #20242d;
-    --color-border: #2a2f3a;
-    --color-border-strong: #3e4554;
+    --color-bg: #0c1117;
+    --color-surface: #131a23;
+    --color-surface-subtle: #1a2330;
+    --color-border: #263345;
+    --color-border-strong: #3a4c64;
 
-    --color-text: #f4f4f5;
-    --color-text-muted: #b4b9c4;
-    --color-text-subtle: #8b92a1;
+    --color-text: #f1f5f9;
+    --color-text-muted: #b8c4d4;
+    --color-text-subtle: #8d9db2;
 
-    --color-accent: #60a5fa;
-    --color-accent-hover: #93c5fd;
-    --color-accent-soft: rgba(96, 165, 250, 0.14);
-    --color-accent-border: rgba(96, 165, 250, 0.32);
+    --color-accent: #63b3ff;
+    --color-accent-hover: #90caff;
+    --color-accent-soft: rgba(99, 179, 255, 0.14);
+    --color-accent-border: rgba(99, 179, 255, 0.34);
 
-    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-    --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+    --color-teal: #34d399;
+    --color-teal-soft: rgba(52, 211, 153, 0.13);
+    --color-teal-border: rgba(52, 211, 153, 0.32);
+
+    --color-amber: #fbbf24;
+    --color-amber-soft: rgba(251, 191, 36, 0.14);
+    --color-amber-border: rgba(251, 191, 36, 0.34);
+
+    --color-danger: #fca5a5;
+    --color-danger-soft: rgba(248, 113, 113, 0.14);
+    --color-danger-border: rgba(248, 113, 113, 0.34);
+
+    --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.38);
+    --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.48);
   }
 }
 
 html[data-theme='dark'] {
   color-scheme: dark;
-  --color-bg: #111317;
-  --color-surface: #181b21;
-  --color-surface-subtle: #20242d;
-  --color-border: #2a2f3a;
-  --color-border-strong: #3e4554;
+  --color-bg: #0c1117;
+  --color-surface: #131a23;
+  --color-surface-subtle: #1a2330;
+  --color-border: #263345;
+  --color-border-strong: #3a4c64;
 
-  --color-text: #f4f4f5;
-  --color-text-muted: #b4b9c4;
-  --color-text-subtle: #8b92a1;
+  --color-text: #f1f5f9;
+  --color-text-muted: #b8c4d4;
+  --color-text-subtle: #8d9db2;
 
-  --color-accent: #60a5fa;
-  --color-accent-hover: #93c5fd;
-  --color-accent-soft: rgba(96, 165, 250, 0.14);
-  --color-accent-border: rgba(96, 165, 250, 0.32);
+  --color-accent: #63b3ff;
+  --color-accent-hover: #90caff;
+  --color-accent-soft: rgba(99, 179, 255, 0.14);
+  --color-accent-border: rgba(99, 179, 255, 0.34);
 
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+  --color-teal: #34d399;
+  --color-teal-soft: rgba(52, 211, 153, 0.13);
+  --color-teal-border: rgba(52, 211, 153, 0.32);
+
+  --color-amber: #fbbf24;
+  --color-amber-soft: rgba(251, 191, 36, 0.14);
+  --color-amber-border: rgba(251, 191, 36, 0.34);
+
+  --color-danger: #fca5a5;
+  --color-danger-soft: rgba(248, 113, 113, 0.14);
+  --color-danger-border: rgba(248, 113, 113, 0.34);
+
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.38);
+  --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.48);
 }
 
 html[data-theme='light'] {

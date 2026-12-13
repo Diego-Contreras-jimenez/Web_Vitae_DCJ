@@ -1,0 +1,213 @@
+---
+import {
+  getDoiUrl,
+  getPublicationAuthors,
+  getPublicationDateLocation,
+  splitAuthorsWithHighlight,
+  type Publication,
+} from '../data/publications';
+import type { Locale } from '../i18n/ui';
+import { getUI } from '../i18n/utils';
+import Icon from './Icon.astro';
+
+interface Props {
+  publication: Publication;
+  lang: Locale;
+  compact?: boolean;
+}
+
+const { publication, lang, compact = false } = Astro.props;
+const t = getUI(lang);
+const doiUrl = getDoiUrl(publication.doi);
+const authorsText = getPublicationAuthors(publication, lang);
+const authorParts = splitAuthorsWithHighlight(authorsText);
+const dateLocation = getPublicationDateLocation(publication, lang);
+const isJournal = publication.type === 'journal';
+---
+
+<article class={`card pub-card ${compact ? 'pub-card--compact' : ''}`} data-pub-type={publication.type}>
+  <div class="pub-meta-top">
+    <span class={isJournal ? 'badge badge-accent' : 'badge badge-teal'}>
+      {isJournal ? t.research.journalBadge : t.research.conferenceBadge}
+    </span>
+    <span class="meta pub-year">{publication.year}</span>
+  </div>
+
+  <h3 class="pub-title">{publication.title}</h3>
+
+  <p class="pub-authors">
+    {
+      authorParts.map((part) =>
+        part.highlight ? <strong class="author-self">{part.text}</strong> : part.text
+      )
+    }
+  </p>
+
+  <p class="pub-venue">
+    <em>{publication.venue}</em>
+    {dateLocation && <span class="pub-location"> · {dateLocation}</span>}
+  </p>
+
+  <div class="pub-footer">
+    {
+      doiUrl ? (
+        <a class="doi-chip" href={doiUrl} rel="noopener noreferrer" target="_blank">
+          <span>
+            {t.research.doiLabel}: {publication.doi}
+          </span>
+          <Icon name="external" size={13} />
+        </a>
+      ) : (
+        <span class="badge">{t.research.noDoi}</span>
+      )
+    }
+  </div>
+
+  {
+    !compact && publication.abstract && (
+      <details class="pub-abstract">
+        <summary>{t.research.viewAbstract}</summary>
+        <p>{publication.abstract}</p>
+      </details>
+    )
+  }
+</article>
+
+<style>
+  .pub-card {
+    gap: var(--space-2);
+  }
+
+  .pub-card--compact {
+    height: 100%;
+  }
+
+  .pub-meta-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-bottom: var(--space-1);
+  }
+
+  .pub-year {
+    font-weight: 600;
+  }
+
+  .pub-title {
+    margin: 0;
+    font-size: var(--text-lg);
+    line-height: 1.35;
+  }
+
+  .pub-card--compact .pub-title {
+    font-size: var(--text-base);
+  }
+
+  .pub-authors {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    line-height: 1.5;
+  }
+
+  .author-self {
+    color: var(--color-text);
+    font-weight: 700;
+  }
+
+  .pub-venue {
+    margin: 0;
+    font-size: var(--text-sm);
+    color: var(--color-text-subtle);
+  }
+
+  .pub-card--compact .pub-venue {
+    flex: 1;
+  }
+
+  .pub-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin-top: var(--space-2);
+  }
+
+  .doi-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    max-width: 100%;
+    padding: 0.28rem 0.7rem;
+    font-family: var(--font-mono);
+    font-size: 0.76rem;
+    font-weight: 500;
+    color: var(--color-accent);
+    background: var(--color-accent-soft);
+    border: 1px solid var(--color-accent-border);
+    border-radius: var(--radius-sm);
+    text-decoration: none;
+    word-break: break-all;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast);
+  }
+
+  .doi-chip:hover {
+    background: var(--color-accent);
+    border-color: var(--color-accent);
+    color: #ffffff;
+  }
+
+  :global(html[data-theme='dark']) .doi-chip:hover {
+    color: #09131f;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme='light'])) .doi-chip:hover {
+      color: #09131f;
+    }
+  }
+
+  .pub-abstract {
+    margin-top: var(--space-2);
+    padding-top: var(--space-2);
+    border-top: 1px solid var(--color-border);
+    font-size: var(--text-sm);
+  }
+
+  .pub-abstract summary {
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--color-text);
+    user-select: none;
+    list-style: none;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+  }
+
+  .pub-abstract summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .pub-abstract summary::before {
+    content: '▸';
+    display: inline-block;
+    color: var(--color-accent);
+    transition: transform var(--transition-fast);
+  }
+
+  .pub-abstract[open] summary::before {
+    transform: rotate(90deg);
+  }
+
+  .pub-abstract p {
+    margin: var(--space-3) 0 0;
+    padding: var(--space-3) var(--space-4);
+    background: var(--color-surface-subtle);
+    border-left: 3px solid var(--color-accent);
+    border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    line-height: 1.65;
+    max-width: 82ch;
+  }
+</style>

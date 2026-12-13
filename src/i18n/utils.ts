@@ -1,19 +1,23 @@
 import { DEFAULT_LOCALE, ui, type Locale } from './ui';
 
-export type RouteKey = 'home' | 'cv' | 'projects' | 'blog';
+export type RouteKey = 'home' | 'cv' | 'research' | 'blog' | 'projects' | 'contact';
 
 const ROUTE_PATHS: Record<Locale, Record<RouteKey, string>> = {
   es: {
     home: '/',
     cv: '/cv/',
-    projects: '/proyectos/',
+    research: '/investigacion/',
     blog: '/blog/',
+    projects: '/proyectos/',
+    contact: '/contacto/',
   },
   en: {
     home: '/en/',
     cv: '/en/cv/',
-    projects: '/en/projects/',
+    research: '/en/research/',
     blog: '/en/blog/',
+    projects: '/en/projects/',
+    contact: '/en/contact/',
   },
 };
 

@@ -1,0 +1,703 @@
+media:
+  - name: images
+    label: Imágenes
+    input: public/images
+    output: /Web_Vitae_DCJ/images
+    categories:
+      - image
+  - name: documents
+    label: Documentos PDF (CV)
+    input: public
+    output: /Web_Vitae_DCJ
+    extensions:
+      - pdf
+
+content:
+  - name: blog-es
+    label: Blog (Español)
+    type: collection
+    path: src/content/blog/es
+    filename: "{fields.title}.md"
+    view:
+      fields: [title, pubDate, draft]
+      primary: title
+      sort: [pubDate]
+      default:
+        sort: pubDate
+        order: desc
+    fields:
+      - name: title
+        label: Título
+        type: string
+        required: true
+      - name: description
+        label: Descripción breve
+        type: text
+        required: true
+      - name: pubDate
+        label: Fecha de publicación
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: updatedDate
+        label: Fecha de actualización (opcional)
+        type: date
+        options:
+          format: yyyy-MM-dd
+      - name: tags
+        label: Etiquetas
+        type: string
+        list: true
+      - name: translationKey
+        label: Clave de traducción (igual que en el artículo EN)
+        type: string
+      - name: draft
+        label: Borrador (ocultar en producción)
+        type: boolean
+        default: false
+      - name: body
+        label: Contenido
+        type: rich-text
+
+  - name: blog-en
+    label: Blog (English)
+    type: collection
+    path: src/content/blog/en
+    filename: "{fields.title}.md"
+    view:
+      fields: [title, pubDate, draft]
+      primary: title
+      sort: [pubDate]
+      default:
+        sort: pubDate
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: description
+        label: Short description
+        type: text
+        required: true
+      - name: pubDate
+        label: Publication date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: updatedDate
+        label: Updated date (optional)
+        type: date
+        options:
+          format: yyyy-MM-dd
+      - name: tags
+        label: Tags
+        type: string
+        list: true
+      - name: translationKey
+        label: Translation key (match ES post)
+        type: string
+      - name: draft
+        label: Draft (hide in production)
+        type: boolean
+        default: false
+      - name: body
+        label: Content
+        type: rich-text
+
+  - name: projects-es
+    label: Proyectos (Español)
+    type: collection
+    path: src/content/projects/es
+    filename: "{fields.title}.md"
+    view:
+      fields: [title, status, currentVersion, year, featured]
+      primary: title
+    fields:
+      - name: title
+        label: Título del proyecto
+        type: string
+        required: true
+      - name: summary
+        label: Resumen
+        type: text
+        required: true
+      - name: year
+        label: Año / Periodo
+        type: string
+        required: true
+      - name: role
+        label: Rol
+        type: string
+        required: true
+      - name: status
+        label: Estado
+        type: select
+        default: active
+        options:
+          values:
+            - value: in-development
+              label: En desarrollo
+            - value: active
+              label: Activo
+            - value: completed
+              label: Completado
+            - value: archived
+              label: Archivado
+      - name: currentVersion
+        label: Versión actual (ej. v0.1.0-alpha)
+        type: string
+      - name: stack
+        label: Stack tecnológico
+        type: string
+        list: true
+      - name: repoUrl
+        label: Enlace a GitHub
+        type: string
+      - name: releasesUrl
+        label: Enlace a descargas / Releases
+        type: string
+      - name: demoUrl
+        label: Enlace a demo / web (opcional)
+        type: string
+      - name: featured
+        label: Destacado en Inicio
+        type: boolean
+        default: false
+      - name: translationKey
+        label: Clave de traducción (igual que en EN)
+        type: string
+      - name: draft
+        label: Borrador
+        type: boolean
+        default: false
+      - name: releases
+        label: Historial de versiones
+        type: object
+        list: true
+        fields:
+          - name: version
+            label: Versión
+            type: string
+            required: true
+          - name: date
+            label: Fecha
+            type: string
+            required: true
+          - name: notes
+            label: Notas de la versión
+            type: text
+            required: true
+          - name: downloadUrl
+            label: URL de descarga (opcional)
+            type: string
+      - name: body
+        label: Descripción detallada
+        type: rich-text
+
+  - name: projects-en
+    label: Projects (English)
+    type: collection
+    path: src/content/projects/en
+    filename: "{fields.title}.md"
+    view:
+      fields: [title, status, currentVersion, year, featured]
+      primary: title
+    fields:
+      - name: title
+        label: Project title
+        type: string
+        required: true
+      - name: summary
+        label: Summary
+        type: text
+        required: true
+      - name: year
+        label: Year / Period
+        type: string
+        required: true
+      - name: role
+        label: Role
+        type: string
+        required: true
+      - name: status
+        label: Status
+        type: select
+        default: active
+        options:
+          values:
+            - value: in-development
+              label: In development
+            - value: active
+              label: Active
+            - value: completed
+              label: Completed
+            - value: archived
+              label: Archived
+      - name: currentVersion
+        label: Current version (e.g. v0.1.0-alpha)
+        type: string
+      - name: stack
+        label: Tech stack
+        type: string
+        list: true
+      - name: repoUrl
+        label: GitHub Repository URL
+        type: string
+      - name: releasesUrl
+        label: Releases / Downloads URL
+        type: string
+      - name: demoUrl
+        label: Live Demo URL (optional)
+        type: string
+      - name: featured
+        label: Featured on Home
+        type: boolean
+        default: false
+      - name: translationKey
+        label: Translation key (match ES project)
+        type: string
+      - name: draft
+        label: Draft
+        type: boolean
+        default: false
+      - name: releases
+        label: Release history
+        type: object
+        list: true
+        fields:
+          - name: version
+            label: Version
+            type: string
+            required: true
+          - name: date
+            label: Date
+            type: string
+            required: true
+          - name: notes
+            label: Release notes
+            type: text
+            required: true
+          - name: downloadUrl
+            label: Download URL (optional)
+            type: string
+      - name: body
+        label: Detailed description
+        type: rich-text
+
+  - name: publications
+    label: Investigación (Publicaciones)
+    type: file
+    path: src/data/publications.json
+    fields:
+      - name: publications
+        label: Lista de publicaciones
+        type: object
+        list: true
+        fields:
+          - name: id
+            label: Identificador único (kebab-case)
+            type: string
+            required: true
+          - name: type
+            label: Tipo
+            type: select
+            required: true
+            options:
+              values:
+                - value: journal
+                  label: Revista científica
+                - value: conference
+                  label: Congreso científico
+          - name: title
+            label: Título
+            type: string
+            required: true
+          - name: authors
+            label: Autores (ES / por defecto)
+            type: string
+            required: true
+          - name: authorsEn
+            label: Autores en inglés (opcional, solo si difiere)
+            type: string
+          - name: venue
+            label: Revista o Congreso
+            type: string
+            required: true
+          - name: year
+            label: Año
+            type: number
+            required: true
+          - name: dateLocation
+            label: Ubicación y fecha (ES, opcional para revistas)
+            type: string
+          - name: dateLocationEn
+            label: Location & date (EN, opcional)
+            type: string
+          - name: doi
+            label: DOI (sin https://doi.org/, dejar vacío si no tiene)
+            type: string
+          - name: abstract
+            label: Abstract
+            type: text
+
+  - name: profile
+    label: Perfil, Enlaces y Web3Forms
+    type: file
+    path: src/data/profile.json
+    fields:
+      - name: name
+        label: Nombre completo
+        type: string
+        required: true
+      - name: photoPath
+        label: Ruta foto de perfil
+        type: string
+        default: /images/profile.jpg
+      - name: email
+        label: Correo electrónico público
+        type: string
+        required: true
+      - name: cvPdfEs
+        label: Ruta CV PDF (ES)
+        type: string
+        default: /cv-es.pdf
+      - name: cvPdfEn
+        label: Ruta CV PDF (EN)
+        type: string
+        default: /cv-en.pdf
+      - name: web3formsAccessKey
+        label: Clave de acceso de Web3Forms
+        type: string
+      - name: links
+        label: Enlaces profesionales y científicos
+        type: object
+        fields:
+          - name: linkedin
+            label: LinkedIn URL
+            type: string
+          - name: orcid
+            label: ORCID URL
+            type: string
+          - name: scopus
+            label: Scopus URL
+            type: string
+          - name: github
+            label: GitHub URL
+            type: string
+          - name: googleScholar
+            label: Google Scholar URL (opcional)
+            type: string
+          - name: researchGate
+            label: ResearchGate URL (opcional)
+            type: string
+      - name: es
+        label: Textos del perfil (Español)
+        type: object
+        fields:
+          - name: headline
+            label: Subtítulo profesional
+            type: string
+          - name: bio
+            label: Descripción principal (Inicio)
+            type: text
+          - name: location
+            label: Ubicación
+            type: string
+          - name: affiliation
+            label: Afiliación
+            type: string
+          - name: availability
+            label: Disponibilidad
+            type: string
+          - name: researchIntro
+            label: Introducción sección Investigación
+            type: text
+          - name: researchLines
+            label: Líneas de investigación
+            type: string
+            list: true
+      - name: en
+        label: Profile texts (English)
+        type: object
+        fields:
+          - name: headline
+            label: Professional subtitle
+            type: string
+          - name: bio
+            label: Main bio (Home)
+            type: text
+          - name: location
+            label: Location
+            type: string
+          - name: affiliation
+            label: Affiliation
+            type: string
+          - name: availability
+            label: Availability
+            type: string
+          - name: researchIntro
+            label: Research section intro
+            type: text
+          - name: researchLines
+            label: Research areas
+            type: string
+            list: true
+
+  - name: cv
+    label: Currículum Vitae (ES / EN)
+    type: file
+    path: src/data/cv.json
+    fields:
+      - name: es
+        label: CV en Español
+        type: object
+        fields:
+          - name: summary
+            label: Resumen profesional
+            type: text
+          - name: experience
+            label: Experiencia profesional y de investigación
+            type: object
+            list: true
+            fields:
+              - name: role
+                label: Puesto
+                type: string
+              - name: organization
+                label: Institución / Empresa
+                type: string
+              - name: period
+                label: Periodo
+                type: string
+              - name: location
+                label: Ubicación
+                type: string
+              - name: summary
+                label: Descripción
+                type: text
+              - name: highlights
+                label: Puntos destacados
+                type: string
+                list: true
+          - name: education
+            label: Titulaciones y trabajos académicos
+            type: object
+            list: true
+            fields:
+              - name: degree
+                label: Titulación
+                type: string
+              - name: institution
+                label: Institución
+                type: string
+              - name: period
+                label: Periodo
+                type: string
+              - name: location
+                label: Ubicación
+                type: string
+              - name: summary
+                label: Resumen
+                type: text
+              - name: highlights
+                label: Logros destacados
+                type: string
+                list: true
+              - name: thesis
+                label: Trabajo académico (Tesis / TFM / TFG)
+                type: object
+                fields:
+                  - name: type
+                    label: Tipo (Tesis Doctoral, TFM, TFG)
+                    type: string
+                  - name: title
+                    label: Título
+                    type: string
+                  - name: description
+                    label: Descripción
+                    type: text
+                  - name: url
+                    label: Enlace a documento / repositorio (opcional)
+                    type: string
+          - name: awards
+            label: Becas y premios
+            type: object
+            list: true
+            fields:
+              - name: year
+                label: Año / Periodo
+                type: string
+              - name: title
+                label: Título
+                type: string
+              - name: issuer
+                label: Entidad otorgante
+                type: string
+          - name: languages
+            label: Idiomas
+            type: object
+            list: true
+            fields:
+              - name: name
+                label: Idioma
+                type: string
+              - name: level
+                label: Nivel
+                type: string
+          - name: skills
+            label: Habilidades
+            type: object
+            list: true
+            fields:
+              - name: category
+                label: Categoría
+                type: string
+              - name: items
+                label: Elementos
+                type: string
+                list: true
+          - name: courses
+            label: Cursos y formación complementaria
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: Nombre del curso
+                type: string
+              - name: institution
+                label: Institución
+                type: string
+              - name: date
+                label: Fecha
+                type: string
+              - name: details
+                label: Horas / Detalles
+                type: string
+      - name: en
+        label: CV in English
+        type: object
+        fields:
+          - name: summary
+            label: Professional summary
+            type: text
+          - name: experience
+            label: Experience
+            type: object
+            list: true
+            fields:
+              - name: role
+                label: Role
+                type: string
+              - name: organization
+                label: Organization
+                type: string
+              - name: period
+                label: Period
+                type: string
+              - name: location
+                label: Location
+                type: string
+              - name: summary
+                label: Summary
+                type: text
+              - name: highlights
+                label: Highlights
+                type: string
+                list: true
+          - name: education
+            label: Education & Academic Theses
+            type: object
+            list: true
+            fields:
+              - name: degree
+                label: Degree
+                type: string
+              - name: institution
+                label: Institution
+                type: string
+              - name: period
+                label: Period
+                type: string
+              - name: location
+                label: Location
+                type: string
+              - name: summary
+                label: Summary
+                type: text
+              - name: highlights
+                label: Highlights
+                type: string
+                list: true
+              - name: thesis
+                label: Academic Thesis / Dissertation
+                type: object
+                fields:
+                  - name: type
+                    label: Type (PhD, MSc, BSc)
+                    type: string
+                  - name: title
+                    label: Title
+                    type: string
+                  - name: description
+                    label: Description
+                    type: text
+                  - name: url
+                    label: Document / repository URL (optional)
+                    type: string
+          - name: awards
+            label: Grants & Awards
+            type: object
+            list: true
+            fields:
+              - name: year
+                label: Year / Period
+                type: string
+              - name: title
+                label: Title
+                type: string
+              - name: issuer
+                label: Issuer
+                type: string
+          - name: languages
+            label: Languages
+            type: object
+            list: true
+            fields:
+              - name: name
+                label: Language
+                type: string
+              - name: level
+                label: Level
+                type: string
+          - name: skills
+            label: Skills
+            type: object
+            list: true
+            fields:
+              - name: category
+                label: Category
+                type: string
+              - name: items
+                label: Items
+                type: string
+                list: true
+          - name: courses
+            label: Courses & Training
+            type: object
+            list: true
+            fields:
+              - name: title
+                label: Course title
+                type: string
+              - name: institution
+                label: Institution
+                type: string
+              - name: date
+                label: Date
+                type: string
+              - name: details
+                label: Hours / Details
+                type: string
