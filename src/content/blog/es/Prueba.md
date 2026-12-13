@@ -1,7 +1,8 @@
 ---
-title: "TITULO DE PRUEBA"
-description: "Descripcion de prueba"
+title: TITULO DE PRUEBA
+description: Prueba hecha desde pages cms
 pubDate: 2026-09-15
+updatedDate: 2026-12-13
 tags:
   - Tag_1
   - Tag_2
@@ -10,7 +11,6 @@ tags:
 translationKey: prueba-transition-welcome
 draft: false
 ---
-
 Subtitulo de prueba
 
 ## titulo de prueba
