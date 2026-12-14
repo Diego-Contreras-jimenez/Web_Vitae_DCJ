@@ -3,9 +3,27 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 
 const optionalUrl = z
-  .union([z.url(), z.literal('')])
+  .union([z.url(), z.literal(''), z.null()])
   .optional()
   .transform((val) => (val ? val : undefined));
+
+const optionalDate = z
+  .union([z.literal(''), z.null(), z.coerce.date()])
+  .optional()
+  .transform((val) => (val instanceof Date ? val : undefined));
+
+const optionalString = z
+  .union([z.string(), z.null()])
+  .optional()
+  .transform((val) => {
+    const trimmed = val?.trim();
+    return trimmed ? trimmed : undefined;
+  });
+
+const stringList = z
+  .union([z.array(z.string()), z.null()])
+  .optional()
+  .transform((val) => val ?? []);
 
 const releaseSchema = z.object({
   version: z.string(),
@@ -20,9 +38,9 @@ const blog = defineCollection({
     title: z.string(),
     description: z.string(),
     pubDate: z.coerce.date(),
-    updatedDate: z.coerce.date().optional(),
-    tags: z.array(z.string()).default([]),
-    translationKey: z.string().optional(),
+    updatedDate: optionalDate,
+    tags: stringList,
+    translationKey: optionalString,
     draft: z.boolean().default(false),
   }),
 });
@@ -35,14 +53,17 @@ const projects = defineCollection({
     year: z.union([z.number(), z.string()]),
     role: z.string(),
     status: z.enum(['in-development', 'active', 'completed', 'archived']).default('active'),
-    currentVersion: z.string().optional(),
-    stack: z.array(z.string()).default([]),
+    currentVersion: optionalString,
+    stack: stringList,
     repoUrl: optionalUrl,
     releasesUrl: optionalUrl,
     demoUrl: optionalUrl,
-    releases: z.array(releaseSchema).default([]),
+    releases: z
+      .union([z.array(releaseSchema), z.null()])
+      .optional()
+      .transform((val) => val ?? []),
     featured: z.boolean().default(false),
-    translationKey: z.string().optional(),
+    translationKey: optionalString,
     draft: z.boolean().default(false),
   }),
 });

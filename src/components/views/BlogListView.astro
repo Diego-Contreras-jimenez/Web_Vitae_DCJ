@@ -35,9 +35,16 @@ const posts = await getBlogPosts(lang);
       <div class="grid-2 section">
         {posts.map((post) => (
           <article class="card blog-card">
-            <time class="meta" datetime={post.data.pubDate.toISOString()}>
-              {formatDate(post.data.pubDate, lang)}
-            </time>
+            <div class="blog-card-top">
+              <time class="meta" datetime={post.data.pubDate.toISOString()}>
+                {formatDate(post.data.pubDate, lang)}
+              </time>
+              {
+                !import.meta.env.PROD && post.data.draft && (
+                  <span class="badge badge-amber badge-draft">{t.site.draftBadge}</span>
+                )
+              }
+            </div>
             <h2 class="blog-card-title">
               <a href={getLocalizedPath(lang, 'blog', getEntrySlug(post.id))}>{post.data.title}</a>
             </h2>
@@ -59,6 +66,14 @@ const posts = await getBlogPosts(lang);
 <style>
   .blog-card {
     height: 100%;
+  }
+
+  .blog-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    flex-wrap: wrap;
   }
 
   .blog-card-title {

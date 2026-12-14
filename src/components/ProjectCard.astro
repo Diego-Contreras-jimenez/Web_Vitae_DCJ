@@ -26,6 +26,11 @@ const statusBadgeClass =
     <div class="project-badges">
       <span class={statusBadgeClass}>{statusLabel}</span>
       {project.data.currentVersion && <span class="badge">{project.data.currentVersion}</span>}
+      {
+        !import.meta.env.PROD && project.data.draft && (
+          <span class="badge badge-amber badge-draft">{t.site.draftBadge}</span>
+        )
+      }
     </div>
     <span class="meta">{project.data.year}</span>
   </div>

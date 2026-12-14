@@ -32,23 +32,30 @@ const alternatePath = await getAlternateBlogPath(post, lang);
     </p>
 
     <header class="post-header">
-      <p class="meta">
-        {t.blog.published}{' '}
-        <time datetime={post.data.pubDate.toISOString()}>
-          {formatDate(post.data.pubDate, lang)}
-        </time>
+      <div class="post-meta-row">
+        <p class="meta">
+          {t.blog.published}{' '}
+          <time datetime={post.data.pubDate.toISOString()}>
+            {formatDate(post.data.pubDate, lang)}
+          </time>
+          {
+            post.data.updatedDate && (
+              <span>
+                {' · '}
+                {t.blog.updated}{' '}
+                <time datetime={post.data.updatedDate.toISOString()}>
+                  {formatDate(post.data.updatedDate, lang)}
+                </time>
+              </span>
+            )
+          }
+        </p>
         {
-          post.data.updatedDate && (
-            <span>
-              {' · '}
-              {t.blog.updated}{' '}
-              <time datetime={post.data.updatedDate.toISOString()}>
-                {formatDate(post.data.updatedDate, lang)}
-              </time>
-            </span>
+          !import.meta.env.PROD && post.data.draft && (
+            <span class="badge badge-amber badge-draft">{t.site.draftBadge}</span>
           )
         }
-      </p>
+      </div>
 
       <h1>{post.data.title}</h1>
       <p class="lead">{post.data.description}</p>
@@ -93,5 +100,18 @@ const alternatePath = await getAlternateBlogPath(post, lang);
   .post-header {
     padding-bottom: var(--space-6);
     border-bottom: 1px solid var(--color-border);
+  }
+
+  .post-meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2) var(--space-4);
+    margin-bottom: var(--space-3);
+  }
+
+  .post-meta-row .meta {
+    margin: 0;
   }
 </style>

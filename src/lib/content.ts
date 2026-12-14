@@ -5,11 +5,18 @@ import { getEntryLocale, getEntrySlug, getLocalizedPath, getOtherLocale } from '
 export type BlogEntry = CollectionEntry<'blog'>;
 export type ProjectEntry = CollectionEntry<'projects'>;
 
+/**
+ * En producción (`npm run build`) oculta cualquier entrada marcada como `draft: true`.
+ * En desarrollo local (`npm run dev`) permite listar y previsualizar borradores.
+ */
+export function isEntryVisible(draft: boolean): boolean {
+  return import.meta.env.PROD ? !draft : true;
+}
+
 export async function getBlogPosts(locale: Locale): Promise<BlogEntry[]> {
   const entries = await getCollection('blog', (entry) => {
     const isLocaleMatch = getEntryLocale(entry.id) === locale;
-    const isVisible = import.meta.env.DEV || !entry.data.draft;
-    return isLocaleMatch && isVisible;
+    return isLocaleMatch && isEntryVisible(entry.data.draft);
   });
 
   return entries.sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
@@ -18,8 +25,7 @@ export async function getBlogPosts(locale: Locale): Promise<BlogEntry[]> {
 export async function getProjects(locale: Locale): Promise<ProjectEntry[]> {
   const entries = await getCollection('projects', (entry) => {
     const isLocaleMatch = getEntryLocale(entry.id) === locale;
-    const isVisible = import.meta.env.DEV || !entry.data.draft;
-    return isLocaleMatch && isVisible;
+    return isLocaleMatch && isEntryVisible(entry.data.draft);
   });
 
   return entries.sort((a, b) => {

@@ -176,6 +176,11 @@ const latestPosts = (await getBlogPosts(lang)).slice(0, 3);
               <time class="meta" datetime={post.data.pubDate.toISOString()}>
                 {formatDate(post.data.pubDate, lang)}
               </time>
+              {
+                !import.meta.env.PROD && post.data.draft && (
+                  <span class="badge badge-amber badge-draft">{t.site.draftBadge}</span>
+                )
+              }
             </div>
             <h3 class="blog-card-title">
               <a href={getLocalizedPath(lang, 'blog', getEntrySlug(post.id))}>{post.data.title}</a>
@@ -308,6 +313,14 @@ const latestPosts = (await getBlogPosts(lang)).slice(0, 3);
 
   .blog-card {
     height: 100%;
+  }
+
+  .blog-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    flex-wrap: wrap;
   }
 
   .blog-card-title {

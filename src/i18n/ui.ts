@@ -9,6 +9,7 @@ export const ui = {
       description:
         'Ingeniero Industrial e Investigador Predoctoral en energía, oxicombustión y captura de carbono en el Instituto CMT (UPV). Currículum, publicaciones científicas, blog y proyectos.',
       skipToContent: 'Saltar al contenido principal',
+      draftBadge: 'Borrador',
     },
     nav: {
       label: 'Navegación principal',
@@ -151,6 +152,7 @@ export const ui = {
       description:
         'Industrial Engineer and Predoctoral Researcher in energy, oxy-combustion, and carbon capture at CMT Institute (UPV). Curriculum vitae, scientific publications, blog, and projects.',
       skipToContent: 'Skip to main content',
+      draftBadge: 'Draft',
     },
     nav: {
       label: 'Primary navigation',
